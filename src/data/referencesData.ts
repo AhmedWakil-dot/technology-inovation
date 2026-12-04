@@ -1,67 +1,58 @@
-import { ApaReference, MarginNote } from '../types/artefact';
+import { ApaReferenceEntry } from '../types/carebridge';
 
-export const REFERENCES_DATA = {
-  sectionNumber: '06',
-  title: 'References (APA 7th)',
-  kicker: 'Structured Draft Bibliography · Replace Placeholder Entries With Verified Academic & Industry Sources',
-  introNote:
-    'The entries below provide a structured APA 7th edition template (alphabetical order, hanging indentation, italicised source titles, and DOI/URL formatting). Replace every marked placeholder entry with verified peer-reviewed journals, technical standards, and regulatory reports before exporting your final Blackboard PDF.',
-  marginNotes: [
-    {
-      id: 'mn-6-apa',
-      label: 'APA 7th Verification',
-      text: 'Ensure author initials, publication year, sentence-case article titles, title-case italicised journal titles, volume/issue numbers, and active https://doi.org/ links match library records.',
-      isDraftMarker: true,
-    },
-  ] as MarginNote[],
-  references: [
-    {
-      id: 'ref-1',
-      category: 'Academic',
-      citation:
-        '[Placeholder — Verify Source] Author, A. A., & Author, B. B. (2024). Permissioned distributed ledgers and IoT sensing for cross-border supply chain provenance: A systematic review. International Journal of Logistics & Supply Chain Innovation, 19(2), 104–128.',
-      doiOrUrl: 'https://doi.org/10.xxxx/placeholder.2024.104',
-      verificationNote: 'Replace with a verified peer-reviewed journal article on IoT + permissioned ledger traceability.',
-    },
-    {
-      id: 'ref-2',
-      category: 'Industry & Standards',
-      citation:
-        '[Placeholder — Verify Source] GS1. (2022). EPCIS & Core Business Vocabulary (CBV) implementation guideline for cross-border supply chain visibility (Version 2.0). GS1 Global Office.',
-      doiOrUrl: 'https://www.gs1.org/standards/epcis',
-      verificationNote: 'Confirm exact GS1 EPCIS 2.0 publication details and official retrieval URL.',
-    },
-    {
-      id: 'ref-3',
-      category: 'Academic',
-      citation:
-        '[Placeholder — Verify Source] Researcher, C. D., & Analyst, E. F. (2023). Predictive anomaly scoring and machine learning risk triage in multi-tier freight logistics. Journal of Operations & Supply Management, 41(4), 215–236.',
-      doiOrUrl: 'https://doi.org/10.xxxx/placeholder.2023.215',
-      verificationNote: 'Replace with verified peer-reviewed study on predictive supply-chain risk/anomaly scoring.',
-    },
-    {
-      id: 'ref-4',
-      category: 'Industry & Standards',
-      citation:
-        '[Placeholder — Verify Source] Linux Foundation. (2024). Hyperledger Fabric enterprise documentation: Private data collections and channel-based confidentiality.',
-      doiOrUrl: 'https://hyperledger-fabric.readthedocs.io/',
-      verificationNote: 'Verify current documentation release version and retrieval details if required by module style.',
-    },
-    {
-      id: 'ref-5',
-      category: 'Regulatory',
-      citation:
-        '[Placeholder — Verify Source] Organisation for Economic Co-operation and Development, & European Union Intellectual Property Office. (2023). Global trade in faked goods and cross-border supply chain vulnerabilities (Draft Citation). OECD Publishing.',
-      doiOrUrl: 'https://doi.org/10.xxxx/placeholder.oecd.2023',
-      verificationNote: 'Replace with exact verified OECD/EUIPO or World Customs Organization report title and DOI.',
-    },
-    {
-      id: 'ref-6',
-      category: 'Academic',
-      citation:
-        '[Placeholder — Verify Source] Scholar, G. H. (2025). Supply chain digital maturity models for small and medium-sized distributors: Bridging the interoperability gap. Computers & Industrial Engineering, 188, Article 109xxx.',
-      doiOrUrl: 'https://doi.org/10.xxxx/placeholder.2025.109',
-      verificationNote: 'Replace with verified academic source supporting the 5-stage Supply Chain Digital Maturity Model.',
-    },
-  ] as ApaReference[],
-};
+/**
+ * Section 8/9: References (APA 7th Edition)
+ * Ordered alphabetically in strict APA 7th style, distinguishing same-author/year
+ * entries with (2025a)/(2025b) and (2026a)/(2026b).
+ */
+export const REFERENCES_DATA: ApaReferenceEntry[] = [
+  {
+    id: 'ref-krasuska-2022',
+    category: 'Peer-Reviewed',
+    citation:
+      'Krasuska, M., et al. (2022). Synthesizing dimensions of digital maturity in hospitals: Systematic review. Journal of Medical Internet Research.',
+    url: 'https://www.jmir.org',
+    urlLabel: 'jmir.org',
+    verificationNote:
+      'Provides the seven-dimension hospital digital maturity synthesis adapted for the CareBridge Remote Patient Monitoring Digital Maturity Model. Add full co-author list, volume, issue, and article DOI/URL from jmir.org before final submission.',
+  },
+  {
+    id: 'ref-nhs-2026a',
+    category: 'Policy & NHS',
+    citation: 'NHS England. (2026a). Virtual ward statistics. NHS England.',
+    url: 'https://www.england.nhs.uk',
+    urlLabel: 'england.nhs.uk',
+    verificationNote:
+      'Provides official national data on virtual ward capacity and occupancy in England. Add exact page URL before final submission.',
+  },
+  {
+    id: 'ref-nhs-2026b',
+    category: 'Policy & NHS',
+    citation:
+      'NHS England. (2026b). Virtual ward capacity and occupancy, June 2026 [Data set]. NHS England.',
+    url: 'https://www.england.nhs.uk',
+    urlLabel: 'england.nhs.uk',
+    verificationNote:
+      'Insert exact June 2026 capacity, occupancy, and patients monitored at home figures from the spreadsheet dataset alongside the direct file URL.',
+  },
+  {
+    id: 'ref-who-2025a',
+    category: 'Digital Health & WHO',
+    citation:
+      'World Health Organization. (2025a). Global strategy on digital health 2020–2027. World Health Organization.',
+    url: 'https://www.who.int',
+    urlLabel: 'who.int',
+    verificationNote:
+      'Defines global digital health priorities and supports remote monitoring, wearables, and AI. Add exact portal URL.',
+  },
+  {
+    id: 'ref-who-2025b',
+    category: 'Digital Health & WHO',
+    citation:
+      'World Health Organization. (2025b). Global strategy on digital health 2020–2027 [PDF]. World Health Organization Institutional Repository for Information Sharing.',
+    url: 'https://iris.who.int',
+    urlLabel: 'iris.who.int',
+    verificationNote:
+      'Full PDF report containing detailed discussion of remote monitoring, virtual care, and digital transformation. Add exact document handle URL.',
+  },
+];

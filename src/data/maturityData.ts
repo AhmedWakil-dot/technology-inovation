@@ -1,92 +1,90 @@
-import { MarginNote, MaturityStage } from '../types/artefact';
+import { KeyEvidenceItem, MaturityStage } from '../types/carebridge';
 
+/**
+ * Section 5: Customised Digital Maturity Model for Remote Patient Monitoring
+ * Adapts Krasuska et al.'s (2022) seven-dimension hospital digital maturity synthesis
+ * into three practical remote-monitoring capability pillars across five progressive stages.
+ */
 export const MATURITY_DATA = {
-  sectionNumber: '04',
-  title: 'Customised Digital Maturity Model',
-  kicker: '5-Stage Supply Chain Digital Maturity Model · Baseline Gap vs. TraceLedger Transformation',
-  narrative: [
-    'To evaluate digital transformation rigorously rather than treating technology adoption as a generic software upgrade, this section defines a customised five-stage Supply Chain Digital Maturity Model tailored to cross-border distribution. Progression is measured across four operational dimensions: Checkpoint Data Capture, Cross-Partner Interoperability, Provenance & Audit Governance, and Risk & Recall Response.',
-    'Most mid-sized cross-border distributors currently operate at Stage 2 (Digitised Records). Although internal warehouse software and carrier portals store digital files, data remains trapped in organisational silos—forcing compliance teams to stitch together PDF manifests and emails during audits or recalls. Implementing TraceLedger bridges this baseline industry gap directly to Stage 4 (Predictive & Verifiable), uniting tamper-evident NFC/IoT telemetry with permissioned audit trails and automated anomaly scoring, while laying the trusted data foundation required for future Stage 5 autonomous networks.',
-  ],
-  marginNotes: [
-    {
-      id: 'mn-4-baseline',
-      label: 'Baseline Gap (Stage 2)',
-      text: 'Mid-sized distributors typically sit at Digitised Records: digital internally, yet fragmented and unverifiable across international borders.',
-    },
-    {
-      id: 'mn-4-target',
-      label: 'TraceLedger Target (Stage 4)',
-      text: 'TraceLedger advances maturity by two tiers to Predictive & Verifiable without requiring full autonomous fleet control.',
-    },
-  ] as MarginNote[],
+  sectionNumber: '05',
+  title: 'Digital Maturity Model',
+  subtitle:
+    'A customised five-stage maturity framework for remote patient monitoring in NHS healthcare organisations.',
+  intro:
+    'Assessing technology innovation requires situating a proposed solution within an organisation’s broader socio-technical capability. Adapting the seven-dimension hospital digital maturity synthesis established by Krasuska et al. (2022)—which encompasses clinical capability, infrastructure, interoperability, governance, workforce readiness, analytics, and patient-centredness—the customised model below consolidates those dimensions into three operational pillars (Technology, People & Process, and Data & Governance) across five stages of remote patient monitoring maturity.',
   stages: [
     {
       stage: 1,
-      name: 'Siloed Manual',
-      shortLabel: 'Siloed Manual',
-      summary:
-        'Paper bills of lading, handwritten customs checklists, and reactive telephone follow-ups with zero digital provenance.',
-      characteristics: [
-        { dimension: 'Checkpoint Data Capture', description: 'Clipboards, rubber stamps, and static printed barcode labels.' },
-        { dimension: 'Cross-Partner Interoperability', description: 'Physical paper documents hand-carried across border checkpoints.' },
-        { dimension: 'Provenance & Audit Governance', description: 'Manual filing cabinets; vulnerable to loss, alteration, and counterfeit labels.' },
-        { dimension: 'Risk & Recall Response', description: 'Reactive discovery days or weeks after defective stock reaches buyers.' },
-      ],
+      name: 'Manual',
+      shortDescription:
+        'Paper-based patient observation diaries combined with scheduled nurse telephone check-ins.',
+      technologyCapability:
+        'Basic home thermometers or standalone cuff devices; no automated telemetry or shared digital dashboards.',
+      peopleProcessCapability:
+        'High administrative burden as nurses manually telephone every enrolled patient and transcribe vitals into notes.',
+      dataGovernanceCapability:
+        'Fragmented paper or free-text records; minimal longitudinal auditability and delayed recognition of subtle trends.',
     },
     {
       stage: 2,
-      name: 'Digitised Records',
-      shortLabel: 'Digitised Records',
-      statusTag: 'Current Baseline',
-      summary:
-        'Internal ERPs and carrier web portals exist, but cross-border handoffs still depend on disconnected spreadsheets and emailed PDFs.',
-      characteristics: [
-        { dimension: 'Checkpoint Data Capture', description: 'Static 1D/2D barcode scans and periodic manual CSV uploads.' },
-        { dimension: 'Cross-Partner Interoperability', description: 'Siloed partner databases reconciled manually during compliance reviews.' },
-        { dimension: 'Provenance & Audit Governance', description: 'Single-party logs open to dispute; unable to prove tag authenticity.' },
-        { dimension: 'Risk & Recall Response', description: '24–72h manual audit assembly (draft benchmark); broad precautionary recalls.' },
-      ],
+      name: 'Connected',
+      highlightTag: 'Common Current Baseline',
+      shortDescription:
+        'Basic Bluetooth or app-connected consumer devices feeding isolated, vendor-specific portals.',
+      technologyCapability:
+        'Patients upload readings via standalone apps or web portals, though platforms operate separately from core hospital systems.',
+      peopleProcessCapability:
+        'Clinicians toggle between multiple external logins and manually copy alerts into local ward handovers.',
+      dataGovernanceCapability:
+        'Siloed vendor databases with inconsistent data standards and limited cross-team visibility (Krasuska et al., 2022).',
     },
     {
       stage: 3,
-      name: 'Connected Tracking',
-      shortLabel: 'Connected Tracking',
-      summary:
-        'Live carrier GPS/IoT feeds provide transit visibility inside a vendor portal, yet lack multi-party cryptographic trust or predictive triage.',
-      characteristics: [
-        { dimension: 'Checkpoint Data Capture', description: 'Automated cellular telemetry or EDI milestones from primary carriers.' },
-        { dimension: 'Cross-Partner Interoperability', description: 'Centralised control-tower portal with read-only subcontractor logins.' },
-        { dimension: 'Provenance & Audit Governance', description: 'Improved visibility, but vendor-controlled cloud logs lack impartial tamper-proofing.' },
-        { dimension: 'Risk & Recall Response', description: 'Threshold breach alerts occur, though compliance teams face high alert noise.' },
-      ],
+      name: 'Integrated',
+      highlightTag: 'Emerging NHS Benchmark',
+      shortDescription:
+        'Remote monitoring streams flow directly into electronic patient records and structured virtual ward workflows.',
+      technologyCapability:
+        'HL7 FHIR APIs connect approved devices with hospital EPRs, enabling unified clinical views and threshold alerts.',
+      peopleProcessCapability:
+        'Standardised virtual ward escalation protocols reduce duplicate documentation across community and acute teams (NHS England, 2026a).',
+      dataGovernanceCapability:
+        'Centralised trust-level information governance, role-based access control, and unified clinical audit trails.',
     },
     {
       stage: 4,
-      name: 'Predictive & Verifiable',
-      shortLabel: 'Predictive & Verifiable',
-      statusTag: 'Proposed Solution Target',
-      summary:
-        'TraceLedger state: cryptographic IoT/NFC checkpoints, permissioned multi-party audit trails, and predictive anomaly scoring working together.',
-      characteristics: [
-        { dimension: 'Checkpoint Data Capture', description: 'Anti-cloning cryptographic NFC taps + offline-buffered IoT environmental telemetry.' },
-        { dimension: 'Cross-Partner Interoperability', description: 'Permissioned consortium channels preserving partner privacy via selective sharing.' },
-        { dimension: 'Provenance & Audit Governance', description: 'Immutable hash-anchored audit trail exportable in seconds for customs/QA.' },
-        { dimension: 'Risk & Recall Response', description: 'Dynamic risk scores isolate tampering or delay anomalies mid-transit for surgical triage.' },
-      ],
+      name: 'Intelligent',
+      highlightTag: 'CareBridge Target State',
+      shortDescription:
+        'AI-assisted multi-parameter risk stratification and predictive alerts prioritise clinical attention proactively.',
+      technologyCapability:
+        'Continuous passive wearables paired with explainable machine-learning triage engines tuned to individual patient baselines (World Health Organization, 2025a).',
+      peopleProcessCapability:
+        'Clinicians shift from reactive threshold-chasing to proactive intervention on high-risk trajectories, reducing alert fatigue.',
+      dataGovernanceCapability:
+        'Continuous algorithmic performance auditing, bias monitoring, and transparent human-in-the-loop accountability [CITATION NEEDED].',
     },
     {
       stage: 5,
-      name: 'Autonomous Network',
-      shortLabel: 'Autonomous Network',
-      summary:
-        'Self-optimising cross-border logistics where smart contracts trigger automated customs pre-clearance, re-routing, and insurance settlement.',
-      characteristics: [
-        { dimension: 'Checkpoint Data Capture', description: 'Continuous multi-modal IoT mesh fused with global port and weather feeds.' },
-        { dimension: 'Cross-Partner Interoperability', description: 'Open industry-wide federated ledgers with zero-touch customs APIs.' },
-        { dimension: 'Provenance & Audit Governance', description: 'Automated smart-contract escrow, SLA penalties, and continuous compliance agents.' },
-        { dimension: 'Risk & Recall Response', description: 'Autonomous route intervention executed before thermal or customs bottlenecks occur.' },
-      ],
+      name: 'Transformative',
+      highlightTag: 'Future System Horizon',
+      shortDescription:
+        'Continuous, personalised, home-based care seamlessly coordinated across primary, community, and acute NHS systems.',
+      technologyCapability:
+        'Interoperable regional health-data fabric connecting wearables, GP records, ambulance services, and social care.',
+      peopleProcessCapability:
+        'Preventive population-level care models routinely manage complex chronic and acute pathways outside hospital walls (World Health Organization, 2025b).',
+      dataGovernanceCapability:
+        'Federated learning, dynamic patient consent controls, and system-wide outcomes evaluation across Integrated Care Systems (NHS England, 2026b).',
     },
   ] as MaturityStage[],
+  careBridgeProgressionParagraph:
+    'Many NHS virtual wards currently operate between Stage 2 (Connected) and Stage 3 (Integrated), expanding home monitoring capacity while still contending with fragmented vendor portals, manual triage sorting, and static threshold rules (NHS England, 2026a, 2026b) [CITATION NEEDED]. CareBridge is specifically engineered to move healthcare organisations from Stage 2 and Stage 3 into Stage 4 (Intelligent), while establishing the interoperable data foundation required for Stage 5 (Transformative). By translating Krasuska et al.’s (2022) digital maturity dimensions into an integrated workflow—uniting passive wearable sensing, hospital EPR connectivity, and explainable AI risk stratification—CareBridge shifts virtual ward care from reactive administration toward proactive clinical prevention (World Health Organization, 2025a, 2025b).',
+  keyEvidence: {
+    title: 'Key Evidence & Research Summary',
+    summary:
+      'Krasuska et al. (2022) synthesise seven core dimensions of hospital digital maturity, confirming that sustainable progress requires balanced advancement across technology, clinical processes, interoperability, and governance rather than isolated software purchases. Moving virtual wards into Stage 4 reflects WHO priorities for predictive, interoperable remote care (World Health Organization, 2025a, 2025b).',
+    citationTag:
+      'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025a, 2025b)',
+  } as KeyEvidenceItem,
 };

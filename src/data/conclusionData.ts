@@ -1,40 +1,50 @@
-import { MarginNote } from '../types/artefact';
+import { KeyEvidenceItem } from '../types/carebridge';
+
+/**
+ * Section 9: Conclusion & Future Development
+ */
+export interface FutureFeature {
+  title: string;
+  description: string;
+}
 
 export const CONCLUSION_DATA = {
-  sectionNumber: '05',
-  title: 'Conclusion',
-  kicker: 'Synthesis of Findings · Business Value · Practical Limitations · Implementation Next Steps',
-  pullQuote:
-    'TraceLedger demonstrates that mid-sized cross-border distributors do not need enterprise-scale ERP replacements to achieve verifiable supply chain integrity—only trusted edge capture, selective shared truth, and predictive risk focus.',
-  subsections: [
-    {
-      heading: 'Key Findings',
-      body: 'Cross-border traceability failures among mid-sized distributors stem primarily from institutional fragmentation at physical handoffs rather than an absence of internal software. While Stage 2 digitised records track inventory inside single warehouses, they break down across international borders—leaving compliance teams vulnerable to slow audit assembly, imprecise recalls, and cloned-label counterfeiting. Integrating cryptographic IoT/NFC checkpoint sensing with a permissioned audit trail and predictive anomaly scoring resolves both the physical-to-digital authenticity gap and compliance alert overload.',
-    },
-    {
-      heading: 'Organisational & Business Value',
-      body: 'Advancing to Stage 4 (Predictive & Verifiable) generates tangible business value across four areas: dramatically faster recall isolation (minimising unnecessary destruction of compliant stock), near-instant audit trail generation for customs and regulatory inspections, stronger protection against counterfeit substitution through anti-cloning NFC verification, and fairer SLA dispute resolution between distributors and third-party hauliers. [Draft Note: Insert verified ROI benchmark or cost-avoidance case study citation before final submission.]',
-    },
-    {
-      heading: 'Practical Limitations',
-      body: 'Three realistic constraints must be managed during adoption. First, upfront unit costs for cryptographic NFC inlays, reusable IoT gateway beacons, and mobile scanner onboarding require clear lane-prioritisation so low-margin goods are not over-instrumented. Second, integrating TraceLedger webhooks into heterogeneous legacy ERPs demands clean API middleware and partner buy-in. Third, while distributed ledgers prevent digital tampering, physical probe calibration and insider collusion at loading docks still require periodic operational audits and robust key-governance policies.',
-    },
-    {
-      heading: 'Implementation Next Steps',
-      body: 'Recommended deployment should proceed via a phased 90-day pilot along a single high-risk cross-border trade lane involving one distributor, two logistics partners, and one receiving hub. Phase 1 establishes NFC/IoT baseline tagging and offline gateway sync; Phase 2 calibrates the predictive risk scoring thresholds against real customs dwell times; and Phase 3 evaluates measurable KPIs—audit preparation time, anomaly precision, and reusable beacon recovery rate—before scaling across broader supplier networks.',
-    },
+  sectionNumber: '09',
+  title: 'Conclusion & Future Development',
+  subtitle: 'Synthesising clinical need, responsible AI triage, and the next horizon for NHS home-based care.',
+  paragraphs: [
+    'Rising acute hospital demand and an ageing UK population have made safe alternatives to prolonged inpatient admission an operational imperative [CITATION NEEDED]. While NHS virtual wards have expanded national home-care capacity (NHS England, 2026a, 2026b), many current implementations remain constrained at Stage 2 or Stage 3 maturity—dependent on manual phone updates and fragmented vendor portals that strain community staff.',
+    'CareBridge addresses this gap by combining passive continuous wearable telemetry, contextual patient symptom reporting, HL7 FHIR cloud integration, and explainable AI risk triage in one unified workflow. Guided by Krasuska et al.’s (2022) hospital digital maturity framework and WHO digital transformation priorities (World Health Organization, 2025a, 2025b), this architecture advances virtual wards toward Stage 4 (Intelligent) care while safeguarding clinician oversight, GDPR privacy, and digital inclusion through a phased 12-month implementation roadmap and measurable KPIs.',
+    'Looking ahead, the future of NHS care will increasingly centre on seamless, person-centred home ecosystems—where hospital-grade monitoring adapts quietly around patients’ daily lives and supports proactive, dignified recovery outside crowded acute wards (World Health Organization, 2025b).',
   ],
-  marginNotes: [
+  futureDevelopmentHeading: 'Future Development Roadmap (Post-Pilot Horizon)',
+  futureFeatures: [
     {
-      id: 'mn-5-pillars',
-      label: 'Assessment Coverage',
-      text: 'Synthesises key findings, business value, practical limitations, and concrete pilot next steps.',
+      title: 'Multilingual Patient Companion Support',
+      description:
+        'Co-designed symptom check-ins and audio prompts across major UK community languages to reduce language barriers further.',
     },
     {
-      id: 'mn-5-verify',
-      label: 'Draft Check',
-      text: 'Verify any projected ROI or recall-reduction figures against peer-reviewed or industry sources in Section 06.',
-      isDraftMarker: true,
+      title: 'Deeper Cross-System NHS Integration',
+      description:
+        'Bidirectional record sharing across GP practices, NHS 111, ambulance services, and social care to enable Stage 5 Transformative continuity.',
     },
-  ] as MarginNote[],
+    {
+      title: 'Dedicated Family & Carer Portal Access',
+      description:
+        'Consent-controlled carer views offering gentle hydration/medication prompts and transparent escalation updates.',
+    },
+    {
+      title: 'Predictive Deterioration Modelling',
+      description:
+        'Longitudinal personalised risk forecasting capable of spotting multi-day recovery plateaus or relapse risk earlier with clinician sign-off [CITATION NEEDED].',
+    },
+  ] as FutureFeature[],
+  keyEvidence: {
+    title: 'Key Evidence',
+    summary:
+      'Combining NHS England virtual ward strategy (NHS England, 2026a, 2026b), Krasuska et al.’s (2022) digital maturity dimensions, and WHO global digital health guidance (World Health Organization, 2025a, 2025b) demonstrates that interoperable, human-centred home monitoring offers a sustainable path for future NHS resilience.',
+    citationTag:
+      'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025a, 2025b)',
+  } as KeyEvidenceItem,
 };

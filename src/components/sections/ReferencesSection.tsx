@@ -1,28 +1,26 @@
 import { useState } from 'react';
 import { Copy, Check, ExternalLink } from 'lucide-react';
 import { REFERENCES_DATA } from '../../data/referencesData';
-import { ReferenceCategory } from '../../types/artefact';
-import { SectionFrame } from '../layout/SectionFrame';
-
-interface ReferencesSectionProps {
-  showDraftMarkers: boolean;
-}
+import { ReferenceCategory } from '../../types/carebridge';
 
 const CATEGORIES: ('All' | ReferenceCategory)[] = [
   'All',
-  'Academic',
-  'Industry & Standards',
-  'Regulatory',
+  'Policy & NHS',
+  'Digital Health & WHO',
+  'Peer-Reviewed',
 ];
 
-export function ReferencesSection({ showDraftMarkers }: ReferencesSectionProps) {
+/**
+ * Section 8/9: Full APA 7th Reference List with category filter and copy action.
+ */
+export function ReferencesSection() {
   const [selectedCategory, setSelectedCategory] = useState<'All' | ReferenceCategory>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const filteredRefs =
+  const filtered =
     selectedCategory === 'All'
-      ? REFERENCES_DATA.references
-      : REFERENCES_DATA.references.filter((ref) => ref.category === selectedCategory);
+      ? REFERENCES_DATA
+      : REFERENCES_DATA.filter((ref) => ref.category === selectedCategory);
 
   const handleCopy = async (id: string, text: string) => {
     try {
@@ -30,44 +28,39 @@ export function ReferencesSection({ showDraftMarkers }: ReferencesSectionProps) 
       setCopiedId(id);
       setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000);
     } catch {
-      // Clipboard API unavailable in restricted context
+      // Clipboard API unavailable
     }
   };
 
   return (
-    <SectionFrame
-      id="references"
-      sectionNumber={REFERENCES_DATA.sectionNumber}
-      title={REFERENCES_DATA.title}
-      kicker={REFERENCES_DATA.kicker}
-      marginNotes={REFERENCES_DATA.marginNotes}
-      showDraftMarkers={showDraftMarkers}
-      printBreakBefore
-    >
-      <p className="text-sm leading-relaxed text-[#57534E] max-w-prose">
-        {REFERENCES_DATA.introNote}
-      </p>
+    <div id="references" className="pb-12 border-b border-slate-700/70 print-break-before">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#5EEAD4] mb-1.5">
+            Sources and Evidence <span aria-hidden="true">·</span> APA 7th Reference List
+          </p>
+          <h2 className="text-2xl lg:text-3xl font-bold text-white">Sources and Evidence</h2>
+        </div>
 
-      {/* Category Filter Segmented Control */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
+        {/* Category Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter references by source type"
-          className="inline-flex flex-wrap gap-1 p-1 bg-[#F2F0EA] border border-[#E4E1D8] rounded-md"
+          aria-label="Filter APA references"
+          className="no-print inline-flex flex-wrap gap-1 p-1 bg-[#16335B] border border-slate-700 rounded-md"
         >
           {CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat;
+            const active = selectedCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
                 role="tab"
-                aria-selected={isActive}
+                aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-white text-[#141413] border border-[#E4E1D8]'
-                    : 'text-[#57534E] hover:text-[#141413]'
+                  active
+                    ? 'bg-white text-[#0B1F3A]'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {cat}
@@ -75,66 +68,59 @@ export function ReferencesSection({ showDraftMarkers }: ReferencesSectionProps) 
             );
           })}
         </div>
-
-        <span className="text-xs font-mono text-[#57534E] tabular-nums">
-          Showing {filteredRefs.length} of {REFERENCES_DATA.references.length} entries
-        </span>
       </div>
 
-      {/* APA 7th Hanging-Indent Reference List */}
-      <div className="bg-white border border-[#E4E1D8] rounded-md divide-y divide-[#E4E1D8]">
-        {filteredRefs.map((ref) => (
-          <article key={ref.id} className="p-5 print-avoid-break">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
-              <span className="text-[11px] font-medium text-[#57534E]">
-                {ref.category} <span aria-hidden="true">·</span> APA 7th Format
-              </span>
-
+      <div className="space-y-4">
+        {filtered.map((ref) => (
+          <article
+            key={ref.id}
+            className="p-5 bg-[#16335B]/70 border border-slate-700/80 rounded-md print-avoid-break"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <span className="text-[11px] font-mono text-[#5EEAD4]">{ref.category}</span>
               <button
                 type="button"
                 onClick={() =>
-                  handleCopy(ref.id, `${ref.citation}${ref.doiOrUrl ? ` ${ref.doiOrUrl}` : ''}`)
+                  handleCopy(ref.id, `${ref.citation}${ref.url ? ` ${ref.url}` : ''}`)
                 }
-                className="no-print inline-flex items-center gap-1.5 text-xs font-medium text-[#1E3A8A] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                className="no-print inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white cursor-pointer"
               >
                 {copiedId === ref.id ? (
                   <>
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Check className="w-3.5 h-3.5 text-[#5EEAD4]" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copy Citation</span>
+                    <span>Copy APA</span>
                   </>
                 )}
               </button>
             </div>
 
-            {/* Hanging Indent APA Paragraph */}
-            <p className="pl-8 -indent-8 text-sm leading-relaxed text-[#141413]">
+            {/* Hanging indent APA paragraph */}
+            <p className="pl-8 -indent-8 text-sm leading-relaxed text-slate-100 font-serif">
               {ref.citation}{' '}
-              {ref.doiOrUrl && (
+              {ref.url && (
                 <a
-                  href={ref.doiOrUrl}
+                  href={ref.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#1E3A8A] hover:underline break-all"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[#5EEAD4] hover:underline"
                 >
-                  <span>{ref.doiOrUrl}</span>
+                  <span>{ref.urlLabel ?? ref.url}</span>
                   <ExternalLink className="no-print w-3 h-3 shrink-0" aria-hidden="true" />
                 </a>
               )}
             </p>
 
-            {showDraftMarkers && (
-              <p className="mt-2 pl-8 text-xs text-[#57534E] italic">
-                Verification action: {ref.verificationNote}
-              </p>
+            {ref.verificationNote && (
+              <p className="mt-2 pl-8 text-xs text-slate-400 italic">{ref.verificationNote}</p>
             )}
           </article>
         ))}
       </div>
-    </SectionFrame>
+    </div>
   );
 }

@@ -1,101 +1,158 @@
-import { MarginNote, TechLayer, TradeOffItem } from '../types/artefact';
+import { ArchitectureComponent, KeyEvidenceItem } from '../types/carebridge';
+
+/**
+ * Section 4: The Technology, How CareBridge Differs, and Competitor Comparison
+ */
+export interface CompetitorRow {
+  capability: string;
+  careBridge: string;
+  standardVirtualWard: string;
+  standaloneRpmTools: string;
+  simpleTelehealthApps: string;
+}
 
 export const TECHNOLOGY_DATA = {
-  sectionNumber: '02',
-  title: 'Technology Explanation',
-  kicker: 'IoT/NFC Sensing · Permissioned Audit Trails · Predictive Risk Scoring · Draft Technical Analysis',
+  sectionNumber: '04',
+  title: 'The Technology & Competitive Differentiation',
+  subtitle:
+    'Connecting passive physiological sensing, structured symptom reporting, and explainable AI triage in one NHS-aligned workflow.',
   introParagraphs: [
-    'TraceLedger addresses cross-border opacity by orchestrating three complementary technologies—IoT/NFC checkpoint sensing, permissioned distributed audit trails, and predictive risk/anomaly scoring—into a single lightweight verification pipeline. Rather than expecting every small logistics subcontractor to adopt a monolithic ERP platform, TraceLedger captures cryptographic proof at physical transit handoffs and converts raw telemetry into actionable compliance intelligence.',
-    'At the physical edge, high-value pallets or cartons are fitted with tamper-evident NFC tags (cryptographically secured microchips resistant to cloning) alongside reusable cellular/BLE IoT environmental sensors for sensitive lanes. Whenever a consignment clears an origin dock, bonded warehouse, or customs checkpoint, handlers perform a sub-second NFC tap or automated gateway scan. Each scan records signed custody credentials, geolocation metadata, seal status, and environmental readings. Because remote border corridors frequently experience cellular dead zones, edge gateways cache signed checkpoint payloads locally and synchronise once connectivity resumes.',
-    'Verified checkpoint events are committed to a permissioned audit trail—a consortium-governed ledger accessible only to authorised supply partners, distributors, and designated auditors. Unlike public cryptocurrencies, permissioned nodes store only immutable event hashes and custody state transitions on-chain while keeping sensitive commercial details (such as supplier pricing and customer identities) segregated in private off-chain channels. Layered atop this verified stream, a predictive risk and anomaly scoring engine analyses dwell times, route deviations, seal-breach indicators, and historical lane patterns to assign each active consignment a dynamic risk score, surfacing probable tampering or delay risks before goods arrive at their destination.',
+    'CareBridge is designed as an end-to-end remote patient monitoring platform bridging home environments and NHS virtual ward hubs without forcing clinicians to manage disconnected vendor portals (NHS England, 2026a). Aligning with WHO priorities for wearables, remote monitoring, and AI-enabled virtual care (World Health Organization, 2025a, 2025b), the platform captures passive continuous telemetry alongside structured patient symptom check-ins.',
+    'From a systems engineering perspective, CareBridge operates as a closed feedback loop across six interconnected stages: Patient, Wearable Sensor, Secure Cloud, AI Triage Engine, Clinician Dashboard, and Patient Mobile App. Separating lightweight home sensing from NHS-aligned cloud risk stratification ensures low patient burden while delivering real-time clinical integration (Krasuska et al., 2022).',
   ],
-  marginNotes: [
+  architectureComponents: [
     {
-      id: 'mn-2-synergy',
-      label: 'Three-Pillar Synergy',
-      text: 'IoT/NFC anchors physical truth; permissioned trails preserve multi-party integrity; predictive scoring turns passive logs into early warnings.',
+      id: 'patient',
+      stepNumber: '01',
+      title: 'Patient at Home',
+      shortLabel: 'Patient',
+      plainLanguageExplanation:
+        'Recovers safely at home wearing a lightweight medical-grade sensor and completing a 60-second daily symptom check-in via smartphone or supplied tablet.',
+      technicalDetail:
+        'Includes carer proxy mode, large-text accessibility, and cellular-enabled tablet options for low-connectivity households (World Health Organization, 2025b).',
+      citation: 'World Health Organization (2025b)',
     },
     {
-      id: 'mn-2-privacy',
-      label: 'Partner Privacy',
-      text: 'Permissioned channels ensure rival suppliers cannot read each other’s shipment volumes or pricing while still verifying shared provenance.',
+      id: 'wearable',
+      stepNumber: '02',
+      title: 'Connected Wearable Sensor',
+      shortLabel: 'Wearable',
+      plainLanguageExplanation:
+        'Continuously measures five physiological signals: heart rate, blood oxygen saturation (SpO₂), respiratory rate, skin temperature, and physical movement.',
+      technicalDetail:
+        'Automates PPG, thermometry, and tri-axial accelerometry sampling via Bluetooth Low Energy without manual cuff inflation (World Health Organization, 2025a) [CITATION NEEDED].',
+      citation: 'World Health Organization (2025a); [CITATION NEEDED]',
     },
     {
-      id: 'mn-2-draft',
-      label: 'Illustrative Parameters',
-      text: 'All latency, accuracy, and cost figures in the technical layers and trade-off matrix are draft placeholders for academic modelling.',
-      isDraftMarker: true,
-    },
-  ] as MarginNote[],
-  layers: [
-    {
-      id: 'iot-nfc',
-      index: 'Pillar 01',
-      name: 'IoT & NFC Checkpoint Sensing',
-      componentSummary: 'Cryptographic NFC tamper-evident tags + BLE/LoRaWAN transit sensors',
-      mechanism:
-        'Each NFC inlay generates a dynamic cryptographic signature upon smartphone or handheld tap, defeating static barcode cloning. Paired IoT beacons log temperature, shock, and light-exposure (container opening) events across transit legs.',
-      rationale:
-        'Provides a low-friction physical-to-digital bridge: handlers can authenticate consignments with standard mobile devices without installing costly fixed portal hardware at every border.',
-      keySpecification: 'AES/ECDSA tag challenge · Offline local cache · Reusable sensor enclosure (Draft Spec)',
+      id: 'cloud',
+      stepNumber: '03',
+      title: 'Secure Encrypted Cloud',
+      shortLabel: 'Secure Cloud',
+      plainLanguageExplanation:
+        'Encrypted readings flow automatically into a UK-hosted healthcare cloud compliant with NHS data security standards.',
+      technicalDetail:
+        'Uses end-to-end TLS encryption, offline store-and-forward caching during dropouts, and HL7 FHIR APIs for Electronic Patient Record (EPR) integration (Krasuska et al., 2022).',
+      citation: 'Krasuska et al. (2022); World Health Organization (2025b)',
     },
     {
-      id: 'audit-trail',
-      index: 'Pillar 02',
-      name: 'Permissioned Distributed Audit Trail',
-      componentSummary: 'Consortium ledger with role-based channels & immutable event hashing',
-      mechanism:
-        'Validates partner identities via PKI certificates, records timestamped custody transfers, and anchors Merkle hashes of off-chain sensor logs so no single party can alter historical audit records retroactively.',
-      rationale:
-        'Resolves cross-organisational distrust among distributors, 3PLs, and customs authorities without exposing confidential trade data on a public blockchain.',
-      keySpecification: 'Deterministic consensus · Private off-chain payloads · <2s commit finality (Draft Spec)',
+      id: 'ai-triage',
+      stepNumber: '04',
+      title: 'AI Triage Layer',
+      shortLabel: 'AI Triage',
+      plainLanguageExplanation:
+        'Compares multi-parameter trends against each patient’s personal baseline and NEWS2-aligned rules to prioritise early deterioration alerts.',
+      technicalDetail:
+        'Produces an explainable risk score highlighting which parameter shifts drove the flag—supporting transparent clinical decision support (World Health Organization, 2025a) [CITATION NEEDED].',
+      citation: 'World Health Organization (2025a); [CITATION NEEDED]',
     },
     {
-      id: 'risk-scoring',
-      index: 'Pillar 03',
-      name: 'Predictive Risk & Anomaly Scoring',
-      componentSummary: 'Time-series anomaly rules + lane-risk machine learning model',
-      mechanism:
-        'Evaluates live checkpoint intervals against historical lane baselines—scoring unexpected customs dwell times, off-route GPS jumps, duplicate NFC tap patterns (cloning signal), and thermal drift trajectories.',
-      rationale:
-        'Prevents alert fatigue for compliance teams by prioritising the top 5–10% of shipments exhibiting genuine counterfeit, tampering, or spoilage risk.',
-      keySpecification: '0–100 composite risk index (illustrative) · Explainable factor breakdown (Draft Spec)',
-    },
-  ] as TechLayer[],
-  tradeOffs: [
-    {
-      dimension: 'Hardware & Integration Cost',
-      optionA: 'Active Cellular IoT on Every Carton',
-      optionB: 'Passive Cryptographic NFC + Pooled Pallet IoT Gateways',
-      selectedApproach: 'Option B (Tiered Sensing)',
-      justification:
-        'Keeps unit tagging costs viable for mid-sized distributors while reserving active telemetry beacons for high-risk or temperature-critical pallets.',
+      id: 'dashboard',
+      stepNumber: '05',
+      title: 'Clinician Dashboard',
+      shortLabel: 'Clinician Dashboard',
+      plainLanguageExplanation:
+        'Presents an ordered virtual ward caseload queue showing elevated-risk patients first, embedded within familiar clinical workflows.',
+      technicalDetail:
+        'Supports callback documentation, customisable pathway thresholds, and two-way EPR synchronisation (Krasuska et al., 2022; NHS England, 2026a).',
+      citation: 'Krasuska et al. (2022); NHS England (2026a)',
     },
     {
-      dimension: 'Data Privacy Across Partners',
-      optionA: 'Shared Transparent Ledger for All Nodes',
-      optionB: 'Permissioned Channels + Off-Chain Encrypted Payloads',
-      selectedApproach: 'Option B (Selective Visibility)',
-      justification:
-        'Protects supplier pricing, client lists, and competitive volumes while still giving compliance teams and regulators verifiable proof of provenance.',
+      id: 'patient-app',
+      stepNumber: '06',
+      title: 'Patient Companion App',
+      shortLabel: 'Patient App',
+      plainLanguageExplanation:
+        'Closes the loop by prompting daily symptom questions, confirming safe data receipt, and hosting nurse video consultations.',
+      technicalDetail:
+        'Uses calm plain-English prompts and avoids raw clinical jargon that could increase patient anxiety (World Health Organization, 2025b).',
+      citation: 'World Health Organization (2025b)',
     },
-    {
-      dimension: 'Connectivity Gaps at Borders',
-      optionA: 'Always-Online Cloud Polling',
-      optionB: 'Store-and-Forward Edge Buffering',
-      selectedApproach: 'Option B (Offline-First Sync)',
-      justification:
-        'Ensures maritime, rural highway, and shielded customs inspection bays never drop signed checkpoint records during network blackouts.',
-    },
-  ] as TradeOffItem[],
-  securityAndPrivacy: [
-    'Anti-Cloning & Replay Protection: Unlike printed QR codes, cryptographic NFC tags increment an internal counter and return a unique HMAC/ECDSA signature per scan, enabling TraceLedger to detect cloned tags immediately if duplicate counters appear across distant geographies.',
-    'Zero-Trust Partner Segregation: Permissioned access policies restrict each logistics intermediary to viewing only consignments in their custody window, safeguarding sensitive commercial terms across competing supply partners.',
-    'Resilient Key Governance: Hardware-backed signing keys and short-lived mobile scanner tokens mitigate insider tampering risks and support rapid credential revocation when subcontractor staff change.',
-  ],
-  ethicsAndSustainability: [
-    'Sensor E-Waste Reduction: Single-use battery-powered trackers create hazardous lithium and microelectronic waste. TraceLedger mitigates e-waste by relying primarily on ultra-thin, battery-free passive NFC inlays at the carton level paired with returnable, rechargeable IoT gateway beacons.',
-    'Lightweight Energy Footprint: By adopting deterministic permissioned consensus rather than Proof-of-Work mining—and running compact statistical/gradient-boosted risk models rather than oversized generative models—computational energy overhead remains minimal.',
-    'Fair Access for Smaller Suppliers: Small upstream suppliers and independent hauliers often struggle with expensive EDI mandates. TraceLedger’s smartphone-based NFC checkpoint capture and web onboarding remove capital barriers so smaller partners are not excluded from cross-border trade.',
-  ],
+  ] as ArchitectureComponent[],
+  howCareBridgeDiffers: {
+    heading: 'How CareBridge Differs: Four-in-One Clinical Innovation',
+    intro:
+      'Existing virtual ward deployments often bolt together consumer gadgets, standalone survey forms, and separate clinician portals. CareBridge’s core innovation lies in unifying four previously fragmented capabilities into a single, closed-loop NHS workflow:',
+    pillars: [
+      {
+        title: '1. Continuous Passive Wearable Telemetry',
+        detail:
+          'Captures multi-parameter physiological trends continuously rather than relying on patients remembering once-daily manual finger-clip readings.',
+      },
+      {
+        title: '2. Contextual Patient Symptom Reporting',
+        detail:
+          'Pairs objective sensor streams with subjective daily symptom context (such as breathlessness or dizziness) to reduce false-positive alerts.',
+      },
+      {
+        title: '3. Explainable AI Risk Triage',
+        detail:
+          'Moves beyond static single-threshold alarms by scoring personalised baseline trajectories and explaining why a patient was elevated.',
+      },
+      {
+        title: '4. Native Clinician Workflow Integration',
+        detail:
+          'Delivers prioritised caseload queues and two-way documentation directly via HL7 FHIR into existing NHS EPR workflows (Krasuska et al., 2022).',
+      },
+    ],
+  },
+  competitorComparison: {
+    heading: 'Competitor & Existing Solutions Comparison',
+    rows: [
+      {
+        capability: 'Physiological Data Capture',
+        careBridge: 'Continuous passive multi-parameter wearable (HR, SpO₂, RR, Temp, Motion)',
+        standardVirtualWard: 'Episodic manual readings entered by patient or dictated by phone',
+        standaloneRpmTools: 'Device-specific spot checks or single-vital Bluetooth uploads',
+        simpleTelehealthApps: 'Manual self-entry or video call only; no continuous telemetry',
+      },
+      {
+        capability: 'AI Deterioration Triage',
+        careBridge: 'Explainable multi-parameter trend scoring against personal baselines',
+        standardVirtualWard: 'Manual nurse review of raw logs or static threshold rules',
+        standaloneRpmTools: 'Basic static red/amber/green cut-offs; prone to alert fatigue',
+        simpleTelehealthApps: 'None; relies wholly on scheduled clinician appointments',
+      },
+      {
+        capability: 'NHS EPR Workflow Integration',
+        careBridge: 'Two-way HL7 FHIR sync directly into virtual ward clinician workflow',
+        standardVirtualWard: 'Often relies on manual transcription into hospital EPRs',
+        standaloneRpmTools: 'Separate vendor portal requiring extra clinician logins',
+        simpleTelehealthApps: 'Standalone consultation notes; minimal telemetry linkage',
+      },
+      {
+        capability: 'Digital Inclusion Support',
+        careBridge: 'Pre-paired cellular kit + carer proxy + telephone fallback',
+        standardVirtualWard: 'Telephone fallback available, though high staff admin cost',
+        standaloneRpmTools: 'Frequently assumes patient owns smartphone & home Wi-Fi',
+        simpleTelehealthApps: 'High smartphone and video-literacy dependency',
+      },
+    ] as CompetitorRow[],
+  },
+  keyEvidence: {
+    title: 'Key Evidence',
+    summary:
+      'Krasuska et al. (2022) show that hospital digital maturity depends on integrating interoperable data flows directly into clinician workflows rather than adding standalone apps. Combining wearable telemetry, symptom context, and AI triage also aligns directly with WHO virtual care strategy (World Health Organization, 2025a, 2025b).',
+    citationTag:
+      'Sources: Krasuska et al. (2022); NHS England (2026a); World Health Organization (2025a, 2025b)',
+  } as KeyEvidenceItem,
 };
