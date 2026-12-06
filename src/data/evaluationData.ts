@@ -1,145 +1,167 @@
-import { EvaluationMatrixRow, KeyEvidenceItem } from '../types/carebridge';
+import { KeyEvidenceItem } from '../types/carebridge';
 
 /**
- * Section 7: Limitations, Risks, Ethics & Digital Exclusion
- * Balanced critical appraisal: benefits vs limitations/risks, AI boundaries, GDPR/ethics, and digital inclusion.
+ * Section 5: Impact and Evaluation
+ * Benefits, risks & mitigations table, digital exclusion, GDPR, alert fatigue,
+ * algorithmic bias, interoperability, clinical oversight, and responsible innovation.
  */
+export interface EvaluationMatrixRow {
+  domain: string;
+  benefit: string;
+  riskOrChallenge: string;
+  mitigationStrategy: string;
+}
+
 export const EVALUATION_DATA = {
-  sectionNumber: '07',
-  title: 'Limitations, Risks & Responsible Innovation',
+  sectionNumber: '05',
+  title: 'Impact and Evaluation',
   subtitle:
-    'Critical appraisal of clinical benefits alongside AI limitations, privacy governance, accountability, and digital exclusion.',
+    'Balanced appraisal of expected benefits, responsible-technology risks, phased implementation roadmap, and measurable KPIs.',
   benefits: [
     {
       title: 'Earlier Detection of Clinical Deterioration',
       detail:
-        'Continuous multi-parameter monitoring reveals subtle physiological shifts—such as rising respiratory rate paired with falling SpO₂—hours before scheduled phone check-ins (World Health Organization, 2025b) [CITATION NEEDED].',
+        'Continuous multi-parameter monitoring helps highlight subtle upward or downward physiological trends between scheduled clinician check-ins.',
     },
     {
-      title: 'Reduced Avoidable Hospital Admissions',
+      title: 'Protected Acute Hospital Capacity',
       detail:
-        'Timely home-based interventions preserve acute inpatient capacity across NHS England virtual wards (NHS England, 2026a, 2026b).',
+        'Supports safe home-based recovery as part of the national NHS virtual ward strategy, preserving inpatient beds for acute emergencies (NHS England, 2026).',
     },
     {
       title: 'Improved Patient Experience & Autonomy',
       detail:
-        'Passive sensing minimises manual logging burden and supports recovery in familiar surroundings [CITATION NEEDED].',
+        'Passive wearable/IoT sensing lowers daily manual logging burden and supports recovery in familiar surroundings (World Health Organization, 2025).',
     },
     {
-      title: 'More Effective Use of Clinical Time',
+      title: 'Better Use of Clinical Time',
       detail:
-        'Risk-ordered caseloads allow community nurses to prioritise unstable patients rather than calling stable cohorts daily (World Health Organization, 2025a) [CITATION NEEDED].',
+        'Risk-ordered caseloads allow virtual ward nurses to prioritise higher-risk patients first rather than spending shifts telephoning stable cohorts.',
     },
   ],
   limitationsAndRisks: [
     {
-      title: 'What AI Cannot Do (Need for Clinician Oversight)',
+      title: 'Clinical Oversight (What AI Cannot Do)',
       detail:
-        'AI triage cannot perform physical examinations, understand complex psychosocial contexts, or assume legal diagnostic responsibility. Statistical models detect pattern deviations—not clinical causation—making registered clinician oversight mandatory on every escalation.',
+        'AI triage detects statistical deviations—not clinical causation. It cannot perform physical examinations, read complex social circumstances at home, or replace registered clinician judgement. Human clinical oversight remains mandatory on every escalation (World Health Organization, 2025).',
     },
     {
-      title: 'False Alerts & Missed Deterioration Risks',
+      title: 'Alert Fatigue & Missed Deterioration',
       detail:
-        'Loose strap placement, cold peripheral extremities, or movement artefacts can trigger false-positive alarms (driving clinician alert fatigue), while atypical symptom presentations or sensor downtime risk missed deterioration if teams over-rely on automation [CITATION NEEDED].',
+        'Poor sensor placement, movement artefacts, or overly sensitive thresholds can generate frequent false-positive alarms—driving clinician alert fatigue—while device downtime risks missed deterioration if staff over-rely on automation.',
     },
     {
-      title: 'Interoperability & Legacy NHS IT Friction',
+      title: 'Interoperability & Legacy NHS IT',
       detail:
-        'Connecting bidirectional HL7 FHIR streams across heterogeneous trust EPR systems requires sustained IT engineering and information governance alignment (Krasuska et al., 2022).',
+        'Integrating bidirectional API streams across varied hospital Electronic Patient Record systems requires sustained IT engineering, standards compliance, and change management (Duncan et al., 2022).',
     },
     {
-      title: 'Evolving Clinical Trial Evidence Base',
+      title: 'Algorithmic & Sensor Bias',
       detail:
-        'While NHS virtual ward capacity continues to scale (NHS England, 2026a, 2026b), large-scale UK randomised evaluations of AI-assisted remote triage remain ongoing [CITATION NEEDED].',
+        'Wearable optical sensors (such as SpO₂ pulse oximetry) and AI models trained on unrepresentative cohorts can perform unequally across skin tones, ages, or co-morbidities.',
     },
   ],
   dataPrivacyAndEthics: {
-    heading: 'Data, Privacy, Ethics & Alert Accountability',
+    heading: 'Ethical, Legal & Responsible Innovation Themes',
     items: [
       {
-        title: 'UK GDPR, Consent & Data Minimisation',
+        title: 'Data Privacy & UK GDPR Compliance',
         detail:
-          'CareBridge collects only clinically necessary physiological and symptom streams under explicit informed patient consent, stored in UK-hosted encrypted cloud infrastructure with strict role-based access.',
+          'CareBridge applies data minimisation, explicit informed patient consent, UK-hosted encrypted cloud storage, role-based access control, and clear retention limits under UK GDPR principles (World Health Organization, 2025).',
       },
       {
-        title: 'Security & Device Integrity',
+        title: 'Alert Fatigue Mitigation',
         detail:
-          'End-to-end TLS encryption, mutual device authentication, and automated remote wipe protocols protect patient telemetry against interception or lost hardware risks (World Health Organization, 2025b).',
+          'Replaces noisy single-point thresholds with sustained multi-parameter trend scoring tuned to each patient’s personal baseline, paired with sensor wear-quality indicators.',
       },
       {
-        title: 'Algorithmic Bias Mitigation',
+        title: 'Algorithmic Bias & Explainability',
         detail:
-          'Optical PPG sensors and triage thresholds can perform unevenly across diverse skin tones or comorbidities [CITATION NEEDED]; CareBridge mandates multi-demographic validation and ongoing equity auditing.',
+          'Requires validation across diverse demographic and skin-tone groups, ongoing subgroup accuracy audits, and explainable alert summaries showing clinicians exactly which vital shifts caused a flag (World Health Organization, 2025).',
       },
       {
-        title: 'Accountability for Incorrect Alerts',
+        title: 'Accountability & Responsible Governance',
         detail:
-          'CareBridge is governed strictly as a Class IIa-style clinical decision-support aid (rather than an autonomous decision-maker). Clinical responsibility remains with the virtual ward team, backed by auditable raw trend logs and MHRA/DCB0129 clinical safety documentation so erroneous or missed alerts are traceable and reviewable.',
+          'Operates strictly as clinical decision support—not an autonomous agent. Clinical responsibility stays with the NHS multidisciplinary team, supported by complete raw-data audit trails and formal safety governance.',
       },
     ],
   },
   digitalExclusion: {
     heading: 'Addressing Digital Exclusion & Health Inequalities',
     intro:
-      'Virtual wards often serve older, multimorbid, or socio-economically disadvantaged cohorts who face the highest barriers to digital healthcare (World Health Organization, 2025b). CareBridge prevents digital exclusion through four built-in safeguards:',
+      'Virtual wards frequently serve older adults or patients facing economic, connectivity, or language barriers. Without inclusive design, remote monitoring risks widening health inequalities (World Health Organization, 2025). CareBridge embeds four practical safeguards:',
     strategies: [
       {
         barrier: 'No Personal Smartphone',
         solution:
-          'Trust-supplied, pre-paired monitoring kits include a locked-down companion tablet ready out of the box with zero app-store setup.',
+          'NHS Trust-supplied, pre-paired monitoring kits include a locked-down companion tablet ready out of the box with zero app-store setup.',
       },
       {
         barrier: 'Poor Home Internet Access',
         solution:
-          'Kits include multi-network roaming cellular SIM connectivity plus 72-hour local wearable memory buffering for rural or shielded homes.',
+          'Supplied kits use multi-network cellular SIM connectivity alongside local offline wearable buffering for rural or shielded homes.',
       },
       {
-        barrier: 'Limited English Proficiency',
+        barrier: 'Language & Literacy Barriers',
         solution:
-          'Pictorial symptom prompts paired with planned multilingual app packs and NHS interpreter-linked video consultations.',
+          'Large-text, pictorial symptom prompts paired with accessible plain-English copy and planned multilingual options.',
       },
       {
-        barrier: 'Low Digital Confidence or Cognitive Need',
+        barrier: 'Low Digital Confidence',
         solution:
-          'Passive wrist sensing requires zero daily typing, supported by optional carer proxy logins and a seamless telephone check-in fallback.',
+          'Passive wrist sensing requires no daily typing, backed by carer proxy support and a non-digital telephone check-in fallback.',
       },
     ],
   },
   comparisonMatrix: [
     {
-      domain: 'AI Decision Support & Safety',
-      benefit: 'Earlier trend detection across 24-hour home recovery.',
-      riskOrChallenge: 'False alerts causing fatigue, or missed deterioration if sensor slips.',
+      domain: 'Clinical Oversight & AI Safety',
+      benefit: 'Earlier visibility of multi-parameter deterioration trends.',
+      riskOrChallenge: 'Over-reliance on AI scores or missed atypical symptoms.',
       mitigationStrategy:
-        'Personalised baselines, wear-quality indicators, and mandatory clinician sign-off.',
+        'Human-in-the-loop governance, explainable alert rationale, and mandatory clinician sign-off (World Health Organization, 2025).',
     },
     {
-      domain: 'Digital Equity & Inclusion',
-      benefit: 'Extends hospital-level recovery to underserved or frail homebound patients.',
-      riskOrChallenge: 'Excludes patients lacking Wi-Fi, smartphones, or English fluency.',
+      domain: 'Alert Fatigue',
+      benefit: 'Prioritised caseload queue saves routine screening time.',
+      riskOrChallenge: 'False positives from loose straps or motion artefacts.',
       mitigationStrategy:
-        'Pre-paired cellular kits, carer proxy mode, visual UI, and non-digital telephone fallback.',
+        'Personalised baselines, sustained-trend windows, wear-quality indicators, and post-pilot threshold calibration.',
     },
     {
-      domain: 'Privacy, GDPR & Accountability',
-      benefit: 'Unified longitudinal vitals integrated cleanly into NHS care records.',
-      riskOrChallenge: 'Cybersecurity exposure, algorithmic bias, and alert-error liability.',
+      domain: 'Data Privacy & UK GDPR',
+      benefit: 'Auditable, encrypted longitudinal patient observations.',
+      riskOrChallenge: 'Unauthorised access, data breach, or lost home hardware.',
       mitigationStrategy:
-        'UK GDPR minimisation, encryption, bias audits, and transparent human-in-the-loop logs.',
+        'Data minimisation, end-to-end encryption, role-based access, DPIA, and remote-wipe capability.',
     },
     {
-      domain: 'Workforce & Interoperability',
-      benefit: 'Saves nurse call time and reduces duplicate data entry.',
-      riskOrChallenge: 'Legacy EPR friction and staff resistance to extra portals (Krasuska et al., 2022).',
+      domain: 'Algorithmic & Sensor Bias',
+      benefit: 'Consistent monitoring standards across enrolled cohorts.',
+      riskOrChallenge: 'Unequal sensor or model accuracy across diverse populations.',
       mitigationStrategy:
-        'HL7 FHIR workflow embedding and co-designed phased pilot training.',
+        'Representative calibration testing, subgroup performance audits, and symptom-linked clinical review.',
+    },
+    {
+      domain: 'Digital Exclusion',
+      benefit: 'Extends hospital-level recovery to homebound patients.',
+      riskOrChallenge: 'Excludes people without smartphones, Wi-Fi, or digital confidence.',
+      mitigationStrategy:
+        'Pre-paired cellular loan kits, carer proxy mode, large-text visuals, and telephone fallback (World Health Organization, 2025).',
+    },
+    {
+      domain: 'Interoperability',
+      benefit: 'Eliminates duplicate entry across acute and primary care.',
+      riskOrChallenge: 'Legacy hospital EPR silos and vendor lock-in (Duncan et al., 2022).',
+      mitigationStrategy:
+        'Open HL7 FHIR API architecture tested in sandbox before live pilot deployment.',
     },
   ] as EvaluationMatrixRow[],
   keyEvidence: {
-    title: 'Key Evidence',
+    title: 'Key evidence',
     summary:
-      'Krasuska et al. (2022) show that digital maturity hinges on governance, interoperability, and workforce trust alongside technical tools, while WHO guidance emphasises equitable access, data protection, and human oversight in AI-supported virtual care (World Health Organization, 2025a, 2025b).',
+      'Responsible innovation requires balancing clinical gains against privacy, equity, and human oversight. The World Health Organization (2025) highlights ethics, inclusivity, and data protection as foundational pillars of digital health, while Duncan et al. (2022) emphasise governance and interoperability as decisive predictors of hospital digital maturity.',
     citationTag:
-      'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025a, 2025b); [CITATION NEEDED]',
+      'Sources: Duncan et al. (2022); NHS England (2026); World Health Organization (2025)',
   } as KeyEvidenceItem,
 };

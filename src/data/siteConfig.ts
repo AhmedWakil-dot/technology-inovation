@@ -1,59 +1,63 @@
 import { MockPatientCase } from '../types/carebridge';
 
 /**
- * CareBridge Site Configuration & Hero Mockup Data
- * Edit submission details or illustrative patient cases here.
+ * CareBridge Site Configuration, Exact Assessment Navigation Labels & Hero Mockup Data
  */
 export const SITE_CONFIG = {
   brandName: 'CareBridge',
-  projectTitle: 'CareBridge: Remote Patient Monitoring for NHS Virtual Wards',
-  moduleTag: 'Level 6 Technology Innovation Digital Artefact · UK Health-Tech Proposal',
+  projectTitle: 'CareBridge – Remote Patient Monitoring for NHS Virtual Wards',
+  moduleTag:
+    'Technology Innovation · Level 6 Assessment · Themes: Digital Maturity · UX & User Journeys · Responsible Technologies',
   heroHeadline: 'Hospital-level care, from the comfort of home.',
   heroSubheading:
-    'CareBridge combines continuous clinical-grade wearable telemetry, daily structured symptom check-ins, and AI-assisted risk triage to help NHS virtual wards detect deterioration early and manage patients safely at home.',
+    'CareBridge pairs AI-assisted clinical triage with connected wearable/IoT sensing to help NHS virtual wards detect deterioration early, protect acute hospital capacity, and support safe recovery at home.',
   impactPoints: [
     {
-      label: 'Continuous Physiological Visibility',
+      stat: '[INSERT NHS FIGURE]',
+      label: 'NHS Virtual Ward Capacity',
       detail:
-        'Captures heart rate, SpO₂, respiratory rate, skin temperature, and mobility trends between clinician calls (NHS England, 2026a; World Health Organization, 2025b).',
+        'Paste the latest national virtual ward bed capacity and occupancy rate from the official NHS England dataset (NHS England, 2026).',
     },
     {
-      label: 'Prioritised Clinical Triage',
+      stat: 'Level 3–4',
+      label: 'Target Digital Maturity',
       detail:
-        'Surfaces subtle multi-parameter deterioration patterns so nurses focus first on patients requiring timely intervention (NHS England, 2026b) [CITATION NEEDED].',
+        'Moves NHS virtual wards from disconnected portals toward EPR-integrated, predictive, AI-assisted home care (Duncan et al., 2022).',
     },
     {
-      label: 'Health-System Alignment',
+      stat: 'Human-in-Loop',
+      label: 'Responsible AI Triage',
       detail:
-        'Designed around NHS virtual ward capacity priorities and WHO digital transformation standards (NHS England, 2026a; World Health Organization, 2025a).',
+        'Prioritises early multi-parameter trends while keeping registered NHS clinicians in full authority over escalation (World Health Organization, 2025).',
     },
   ],
+  // Primary desktop nav links + full 8 exact assessment nav labels
   navLinks: [
-    { id: 'problem', label: 'Business Case' },
-    { id: 'users', label: 'Users' },
+    { id: 'introduction', label: 'Introduction' },
     { id: 'technology', label: 'Technology' },
-    { id: 'maturity', label: 'Maturity' },
-    { id: 'evaluation', label: 'Risks & Ethics' },
+    { id: 'how-it-works', label: 'How It Works' },
+    { id: 'digital-maturity-model', label: 'Digital Maturity Model' },
+    { id: 'impact-and-evaluation', label: 'Impact and Evaluation' },
+    { id: 'conclusion', label: 'Conclusion' },
+    { id: 'references', label: 'References' },
+    { id: 'generative-ai-statement', label: 'Generative AI Statement' },
   ],
   allSections: [
-    { id: 'hero', label: '01. Home & Product Mockup' },
-    { id: 'problem', label: '02. Problem & Business Case' },
-    { id: 'users', label: '03. Meet the Users & Target Groups' },
-    { id: 'technology', label: '04. Technology, Innovation & Competitors' },
-    { id: 'journey', label: '05. How It Works & Explainer Animation' },
-    { id: 'maturity', label: '06. Digital Maturity Model Slider' },
-    { id: 'evaluation', label: '07. Limitations, Ethics & Digital Exclusion' },
-    { id: 'implementation', label: '08. 6–12 Month Roadmap & KPIs' },
-    { id: 'conclusion', label: '09. Conclusion & Future Development' },
-    { id: 'demo-request', label: '10. Request a Demo' },
-    { id: 'references', label: '11. Sources and Evidence (APA 7th)' },
-    { id: 'ai-statement', label: '12. Generative AI Statement' },
+    { id: 'introduction', label: '1. Introduction' },
+    { id: 'technology', label: '2. Technology' },
+    { id: 'how-it-works', label: '3. How It Works' },
+    { id: 'digital-maturity-model', label: '4. Digital Maturity Model' },
+    { id: 'impact-and-evaluation', label: '5. Impact and Evaluation' },
+    { id: 'conclusion', label: '6. Conclusion' },
+    { id: 'references', label: '7. References' },
+    { id: 'generative-ai-statement', label: '8. Generative AI Statement' },
+    { id: 'demo-request', label: 'Request a Demo' },
   ],
 };
 
 /**
  * Illustrative prototype patient profiles for the Hero dashboard mockup.
- * Marked explicitly as synthetic sample cases rather than real clinical data.
+ * Clearly labelled as synthetic sample data rather than real patient records.
  */
 export const HERO_MOCK_PATIENTS: MockPatientCase[] = [
   {

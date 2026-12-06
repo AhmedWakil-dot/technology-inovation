@@ -1,7 +1,8 @@
 import { KeyEvidenceItem } from '../types/carebridge';
 
 /**
- * Target Users (7 Stakeholder Cards) & Meet the Users (3 Composite Personas)
+ * User Personas (Elderly Patient, Virtual-Ward Nurse, NHS Operations Manager)
+ * Embedded directly within Section 3: How It Works, alongside stakeholder requirements.
  */
 export interface UserPersona {
   id: string;
@@ -20,106 +21,82 @@ export interface TargetUserNeed {
 }
 
 export const USERS_DATA = {
-  sectionNumber: '03',
-  title: 'Target Users & Stakeholder Needs',
-  subtitle:
-    'Designing CareBridge around the real operational, clinical, and accessibility requirements of everyone in the virtual ward ecosystem.',
-  personasHeading: 'Meet the Users (Illustrative Composite Personas)',
+  personasHeading: 'Illustrative Patient & Clinician Personas',
   personas: [
     {
       id: 'persona-patient',
       name: 'Arthur, 78',
       roleTitle: 'Elderly Virtual Ward Patient',
-      ageOrContext: 'Recovering at home following COPD exacerbation · Lives with spouse · Limited smartphone confidence',
+      ageOrContext:
+        'Recovering at home after a respiratory flare-up · Lives with spouse · Limited smartphone confidence',
       situation:
-        'Arthur wants to return home from hospital quickly but worries about missing warning signs overnight and struggles with tiny touchscreen menus or remembering daily manual oximeter logs.',
+        'Wants to return home from hospital safely, but worries about missing warning signs overnight and finds small touchscreen menus or manual paper diaries difficult to keep up with.',
       howCareBridgeHelps:
-        'Uses a pre-paired CareBridge wrist sensor that streams readings automatically and a large-text supplied tablet with a three-question visual symptom check-in.',
+        'Wears a pre-paired CareBridge sensor that captures vitals passively and uses a supplied, large-text cellular tablet for a simple daily symptom check-in (World Health Organization, 2025).',
     },
     {
       id: 'persona-nurse',
       name: 'Priya, RN',
-      roleTitle: 'Senior Virtual Ward Nurse',
-      ageOrContext: 'Manages 35 remote patients per shift across community and acute step-down pathways',
+      roleTitle: 'Virtual-Ward Nurse',
+      ageOrContext:
+        'Manages a remote community caseload across acute step-down pathways (illustrative profile)',
       situation:
-        'Spends mornings telephoning stable patients for routine readings while switching between two disconnected device portals and the hospital EPR.',
+        'Spends mornings telephoning stable patients for routine readings while switching between disconnected vendor portals and the hospital Electronic Patient Record.',
       howCareBridgeHelps:
-        'Opens one prioritised triage queue inside the EPR workflow, reviewing AI-highlighted trends for higher-risk patients first while stable cohorts check in automatically.',
+        'Reviews one prioritised, EPR-integrated triage queue showing AI-highlighted vital trends for elevated-risk patients first while stable cohorts check in automatically (Duncan et al., 2022).',
     },
     {
       id: 'persona-manager',
       name: 'David',
-      roleTitle: 'NHS Operations & Flow Manager',
-      ageOrContext: 'Acute Trust & ICB Capacity Lead · Oversees bed occupancy and winter pressures',
+      roleTitle: 'NHS Operations Manager',
+      ageOrContext:
+        'Acute Trust & Integrated Care Board capacity lead · Oversees inpatient flow and virtual ward beds',
       situation:
-        'Needs verifiable evidence that expanding virtual ward beds safely frees inpatient capacity without overloading community nursing teams or creating governance gaps.',
+        'Needs reliable operational evidence that expanding virtual ward capacity safely relieves hospital pressure without overloading community staff or introducing governance gaps (NHS England, 2026).',
       howCareBridgeHelps:
-        'Tracks pathway adherence, alert turnaround times, and safe discharge throughput across unified trust dashboards aligned with NHS England reporting (NHS England, 2026a, 2026b).',
+        'Tracks adherence, alert turnaround times, and safe discharge throughput through standardised dashboards aligned with NHS England reporting (NHS England, 2026).',
     },
   ] as UserPersona[],
-  targetGroupsHeading: 'Seven Core User Groups & System Requirements',
+  targetGroupsHeading: 'Broader NHS Stakeholder Needs',
   targetGroups: [
-    {
-      id: 'patients',
-      group: 'Patients',
-      primaryNeed:
-        'Simple, reassuring home monitoring without complex setup, intrusive alarms, or frequent hospital trips.',
-      careBridgeFeature:
-        'Passive multi-parameter wearable, plain-English daily check-ins, and clear confirmation that the ward team has received readings.',
-    },
     {
       id: 'carers',
       group: 'Carers & Family Members',
       primaryNeed:
-        'Peace of mind and practical visibility so informal carers can assist loved ones without feeling clinically responsible.',
+        'Clear reassurance and practical support without feeling solely responsible for clinical decisions.',
       careBridgeFeature:
-        'Optional carer proxy mode for symptom logging, straightforward charging reminders, and one-tap escalation guidance.',
-    },
-    {
-      id: 'nurses',
-      group: 'Virtual Ward Nurses',
-      primaryNeed:
-        'Fast morning caseload triage without manual transcription or repetitive telephone calls to stable patients.',
-      careBridgeFeature:
-        'Ordered risk queue, 48-hour trend visualisations, and structured callback notes synced directly to the patient record.',
+        'Optional carer proxy mode for symptom logging, charging reminders, and plain-English escalation guidance.',
     },
     {
       id: 'gps',
       group: 'General Practitioners (GPs)',
       primaryNeed:
-        'Visibility of recent virtual ward observations when patients transition back into routine primary care.',
+        'Timely visibility of recent home observations when patients step down into routine primary care.',
       careBridgeFeature:
-        'Automated discharge summaries and baseline vitals history shared via interoperable NHS record standards (World Health Organization, 2025b).',
+        'Structured discharge summaries and recovery baselines shared via interoperable record standards (Duncan et al., 2022).',
     },
     {
-      id: 'clinicians',
-      group: 'Virtual-Ward Consultants & Clinicians',
+      id: 'consultants',
+      group: 'Virtual-Ward Consultants',
       primaryNeed:
-        'Clinical confidence in physiological trend accuracy and transparent reasoning behind AI-flagged alerts.',
+        'Clinical confidence in physiological trends and transparent reasoning behind AI-flagged alerts.',
       careBridgeFeature:
-        'Explainable multi-parameter breakdown showing exact SpO₂, respiratory rate, and heart rate shifts alongside NEWS2-aligned thresholds.',
-    },
-    {
-      id: 'managers',
-      group: 'NHS Managers & Commissioners',
-      primaryNeed:
-        'Measurable evidence of safe bed-day savings, workforce efficiency, and equitable patient reach.',
-      careBridgeFeature:
-        'Service-level analytics covering adherence, escalation outcomes, and capacity alignment with NHS England virtual ward metrics (NHS England, 2026b).',
+        'Explainable multi-parameter breakdown showing exact vital-sign shifts alongside clinician-set thresholds (World Health Organization, 2025).',
     },
     {
       id: 'it-teams',
-      group: 'NHS IT & Information Governance Teams',
+      group: 'NHS IT & Governance Teams',
       primaryNeed:
-        'Standards-based integration, low maintenance overhead, UK GDPR compliance, and clear cybersecurity boundaries.',
+        'Open API integration, cybersecurity assurance, UK GDPR compliance, and minimal support burden.',
       careBridgeFeature:
-        'HL7 FHIR APIs, role-based access control, NHS DSPT alignment, and auditable encryption across cloud and edge endpoints (Krasuska et al., 2022).',
+        'HL7 FHIR APIs, role-based access control, end-to-end encryption, and auditable access logs (Duncan et al., 2022).',
     },
   ] as TargetUserNeed[],
   keyEvidence: {
-    title: 'Key Evidence',
+    title: 'Key evidence',
     summary:
-      'Krasuska et al. (2022) emphasise that hospital digital systems succeed only when tailored to distinct workforce, patient, and IT governance needs rather than generic user assumptions. WHO digital transformation guidance similarly reinforces human-centred design for patients, carers, and clinicians alike (World Health Organization, 2025b).',
-    citationTag: 'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025b)',
+      'Duncan et al. (2022) identify people, skills, behaviour, and patient-centred care as core dimensions of hospital digital maturity, reinforcing the World Health Organization’s (2025) call for inclusive, human-centred digital health design.',
+    citationTag:
+      'Sources: Duncan et al. (2022); NHS England (2026); World Health Organization (2025)',
   } as KeyEvidenceItem,
 };

@@ -32,6 +32,7 @@ export interface ArchitectureComponent {
 
 export interface JourneyStep {
   stepNumber: string;
+  shortTitle: string;
   title: string;
   actor: string;
   patientAction: string;
@@ -42,10 +43,11 @@ export interface JourneyStep {
 export interface MaturityStage {
   stage: number;
   name: string;
+  genericBaseline: string;
   shortDescription: string;
-  technologyCapability: string;
-  peopleProcessCapability: string;
-  dataGovernanceCapability: string;
+  technicalMarker: string;
+  strategicFocus: string;
+  healthcareExample: string;
   highlightTag?: string;
 }
 
@@ -61,7 +63,10 @@ export type ReferenceCategory = 'Policy & NHS' | 'Peer-Reviewed' | 'Digital Heal
 export interface ApaReferenceEntry {
   id: string;
   category: ReferenceCategory;
+  /** Plain-text APA 7th citation for clipboard copy */
   citation: string;
+  /** Structured parts supporting semantic <em> italics per APA 7th edition */
+  segments: { text: string; italic?: boolean }[];
   url?: string;
   urlLabel?: string;
   verificationNote?: string;
@@ -73,4 +78,12 @@ export interface AiUsageRecord {
   areaUsed: string;
   howApplied: string;
   authorReviewAction: string;
+}
+
+export interface PresentationSegment {
+  id: string;
+  timeRange: string;
+  sectionFocus: string;
+  talkingPoints: string;
+  onScreenAction: string;
 }

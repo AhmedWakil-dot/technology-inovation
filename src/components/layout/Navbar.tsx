@@ -3,7 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../data/siteConfig';
 
 /**
- * Sticky 3-zone navigation bar with reading progress indicator and mobile drawer.
+ * Sticky 3-zone navigation bar featuring all 8 exact assessment navigation labels,
+ * reading progress indicator, and responsive drawer.
  */
 export function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -35,7 +36,7 @@ export function Navbar() {
       </div>
 
       <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E2E8F0]">
-        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1380px] mx-auto px-5 lg:px-6 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Single-line brand wordmark */}
           <a
             href="#hero"
@@ -44,10 +45,10 @@ export function Navbar() {
             {SITE_CONFIG.brandName}
           </a>
 
-          {/* Zone 2: Concise single-line navigation links */}
+          {/* Zone 2: Exact 8 single-line assessment navigation labels */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569]"
+            className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[12.5px] font-medium text-[#475569]"
           >
             {SITE_CONFIG.navLinks.map((link) => (
               <a
@@ -60,13 +61,13 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Zone 3: Single primary action CTA */}
+          {/* Zone 3: Single primary action CTA + mobile drawer toggle */}
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="#demo-request"
-              className="inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-[#0B1F3A] hover:bg-[#16335B] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+              className="inline-flex items-center px-3.5 py-2 text-xs font-semibold text-white bg-[#0B1F3A] hover:bg-[#16335B] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
             >
-              Request Demo
+              Request a demo
             </a>
 
             <button
@@ -74,18 +75,18 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle section menu"
-              className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#0B1F3A] hover:bg-[#F1F5F9] rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0F766E]"
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 text-[#0B1F3A] hover:bg-[#F1F5F9] rounded-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0F766E]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Section Drawer */}
+        {/* Tablet & Mobile Section Drawer */}
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile section navigation"
-            className="md:hidden border-t border-[#E2E8F0] bg-white px-6 py-4"
+            className="xl:hidden border-t border-[#E2E8F0] bg-white px-6 py-4"
           >
             <ul className="space-y-1">
               {SITE_CONFIG.allSections.map((sec) => (

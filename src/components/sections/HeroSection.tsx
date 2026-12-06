@@ -88,7 +88,7 @@ export function HeroSection({ onPrintReport }: HeroSectionProps) {
               </a>
 
               <a
-                href="#problem"
+                href="#introduction"
                 className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B1F3A] bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
               >
                 <span>View the research</span>
@@ -98,32 +98,17 @@ export function HeroSection({ onPrintReport }: HeroSectionProps) {
             {/* Quiet Academic Navigation Links */}
             <div className="no-print pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#475569]">
               <span className="font-semibold uppercase tracking-wider text-[#0B1F3A]">
-                Report Index:
+                Sections:
               </span>
-              <a href="#problem" className="hover:text-[#0F766E] hover:underline">
-                02. Business Case
-              </a>
-              <a href="#users" className="hover:text-[#0F766E] hover:underline">
-                03. Users
-              </a>
-              <a href="#technology" className="hover:text-[#0F766E] hover:underline">
-                04. Tech &amp; Diff
-              </a>
-              <a href="#journey" className="hover:text-[#0F766E] hover:underline">
-                05. Explainer
-              </a>
-              <a href="#maturity" className="hover:text-[#0F766E] hover:underline">
-                06. Maturity Slider
-              </a>
-              <a href="#evaluation" className="hover:text-[#0F766E] hover:underline">
-                07. Risks &amp; Ethics
-              </a>
-              <a href="#implementation" className="hover:text-[#0F766E] hover:underline">
-                08. Roadmap &amp; KPIs
-              </a>
-              <a href="#references" className="hover:text-[#0F766E] hover:underline">
-                Sources
-              </a>
+              {SITE_CONFIG.navLinks.map((link, i) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  className="hover:text-[#0F766E] hover:underline whitespace-nowrap"
+                >
+                  {i + 1}. {link.label}
+                </a>
+              ))}
             </div>
           </motion.div>
 
@@ -306,14 +291,16 @@ export function HeroSection({ onPrintReport }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Full-Width 3 Key Impact Points Strip Below Hero Split */}
+        {/* Full-Width 3 Key Impact Callout Cards Below Hero Split */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {SITE_CONFIG.impactPoints.map((point, idx) => (
+          {SITE_CONFIG.impactPoints.map((point) => (
             <div
               key={point.label}
-              className="bg-white border border-[#E2E8F0] rounded-md p-5"
+              className="bg-white border border-[#CBD5E1] rounded-md p-5"
             >
-              <p className="text-xs font-mono text-[#0F766E] mb-1">0{idx + 1}</p>
+              <p className="text-lg font-mono font-bold text-[#0F766E] tabular-nums mb-1">
+                {point.stat}
+              </p>
               <h2 className="text-sm font-bold text-[#0B1F3A] mb-1.5">{point.label}</h2>
               <p className="text-xs leading-relaxed text-[#475569]">{point.detail}</p>
             </div>

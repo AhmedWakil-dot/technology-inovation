@@ -1,7 +1,8 @@
 import { KeyEvidenceItem } from '../types/carebridge';
 
 /**
- * Implementation Roadmap (6–12 Months) & Measurable Success KPIs
+ * Implementation Roadmap (Pilot, Training, Integration, Evaluation, Scale) & KPIs
+ * Rendered inside Section 5: Impact and Evaluation.
  */
 export interface RoadmapPhase {
   phase: string;
@@ -18,115 +19,106 @@ export interface SuccessKpi {
 }
 
 export const IMPLEMENTATION_DATA = {
-  sectionNumber: '08',
-  title: 'Implementation Roadmap & Success Measures',
-  subtitle:
-    'A phased 6–12 month NHS rollout strategy backed by measurable clinical, operational, and security KPIs.',
+  roadmapHeading: 'Phased Implementation Roadmap (12-Month Rollout)',
   roadmapIntro:
-    'Introducing AI-assisted remote monitoring into an NHS trust requires structured organisational change management alongside technical deployment (Krasuska et al., 2022). CareBridge follows a disciplined 12-month phased rollout designed to validate clinical safety before trust-wide scaling.',
+    'Successful hospital digital transformation requires staged socio-technical adoption covering integration, workforce training, pilot safety, independent evaluation, and scale-up (Duncan et al., 2022).',
   roadmapPhases: [
     {
       phase: 'Phase 01',
       timeframe: 'Months 1–2',
-      title: 'Co-Design & Technical Integration Testing',
+      title: 'Integration',
       objectives: [
-        'Configure HL7 FHIR API sandboxes with Trust IT teams and complete Data Protection Impact Assessment (DPIA).',
-        'Co-design alert thresholds and plain-language app screens with virtual ward nurses and patient representatives.',
+        'Configure open API sandboxes (e.g., HL7 FHIR) with Trust IT teams and complete UK GDPR Data Protection Impact Assessment.',
+        'Establish clinical safety governance, role-based access control, and encryption standards (Duncan et al., 2022).',
       ],
-      deliverable: 'Signed-off clinical safety case (DCB0129/DCB0160 aligned) & EPR test connection.',
+      deliverable: 'Signed-off clinical safety case & verified EPR test connection.',
     },
     {
       phase: 'Phase 02',
       timeframe: 'Months 3–4',
-      title: 'Staff Training & Pathway Readiness',
+      title: 'Training',
       objectives: [
-        'Deliver hands-on simulation workshops for virtual ward nurses, consultants, and community onboarding technicians.',
-        'Establish device logistics, battery charging, and infection-control sterilisation workflows for reusable kits.',
+        'Run practical workflow workshops for virtual ward nurses, consultants, and onboarding staff.',
+        'Set up device logistics, charging protocols, infection-control cleaning, and non-digital telephone fallbacks.',
       ],
-      deliverable: 'Trained clinical champion cohort & standard operating procedures (SOPs).',
+      deliverable: 'Trained clinical champion team & operational SOPs.',
     },
     {
       phase: 'Phase 03',
       timeframe: 'Months 5–7',
-      title: 'Bounded Clinical Pilot (Single Pathway)',
+      title: 'Pilot',
       objectives: [
-        'Launch live pilot on one high-volume respiratory or frailty virtual ward pathway with parallel safety auditing.',
-        'Monitor false-alert rates and patient onboarding completion across digitally confident and assisted cohorts.',
+        'Launch a bounded live pilot on a single respiratory or frailty virtual ward pathway with parallel safety monitoring.',
+        'Track onboarding usability across both digitally confident and assisted patient cohorts (World Health Organization, 2025).',
       ],
-      deliverable: '90-day pilot safety, usability, and alert-precision audit report.',
+      deliverable: '90-day live pilot safety and usability log.',
     },
     {
       phase: 'Phase 04',
       timeframe: 'Months 8–9',
-      title: 'Independent Evaluation & Calibration',
+      title: 'Evaluation',
       objectives: [
-        'Review clinical outcomes, clinician time saved, and patient feedback; recalibrate AI triage sensitivity to eliminate alert fatigue.',
-        'Verify equitable participation across older adults, non-smartphone users, and diverse skin-tone cohorts.',
+        'Audit alert accuracy, clinician time saved, readmission rates, and patient satisfaction against baseline metrics.',
+        'Recalibrate AI triage thresholds to reduce alert fatigue and verify equitable performance across subgroups.',
       ],
-      deliverable: 'Calibrated governance sign-off from Trust CCIO and Medical Director.',
+      deliverable: 'Independent pilot evaluation report & governance sign-off.',
     },
     {
       phase: 'Phase 05',
       timeframe: 'Months 10–12',
-      title: 'Multi-Pathway Scale-Up',
+      title: 'Scale',
       objectives: [
-        'Expand across heart failure and post-operative step-down virtual wards with integrated GP discharge summaries.',
-        'Align automated monthly capacity reporting with NHS England virtual ward returns (NHS England, 2026a, 2026b).',
+        'Expand to additional pathways (e.g., heart failure, post-operative step-down) with automated GP discharge summaries.',
+        'Align monthly reporting with national NHS England virtual ward statistics (NHS England, 2026).',
       ],
-      deliverable: 'Full operational virtual ward deployment across the Integrated Care System.',
+      deliverable: 'Multi-pathway virtual ward deployment across the Trust / ICB.',
     },
   ] as RoadmapPhase[],
-  kpisHeading: 'Success Measures & Evaluation KPIs',
+  kpisHeading: 'Key Performance Indicators (KPIs)',
   kpisIntro:
-    'Every KPI below defines how CareBridge performance should be evaluated during pilot and scale-up phases. Specific numeric targets must be calibrated against local NHS Trust baseline audits [CITATION NEEDED].',
+    'The five core KPIs below measure clinical safety, staff efficiency, and patient experience. Specific numeric targets must be calibrated against local NHS Trust baseline audits [INSERT TRUST BASELINE].',
   kpis: [
     {
-      metric: 'Alert Accuracy & Precision',
+      metric: 'Alert Accuracy',
       targetDefinition:
-        'Positive predictive value and sensitivity of AI escalation flags compared against clinician-confirmed deterioration events.',
+        'Sensitivity and positive predictive value of AI escalation flags compared with clinician-confirmed deterioration events.',
       measurementMethod:
-        'Weekly retrospective audit of flagged vs. unflagged clinical escalations [CITATION NEEDED].',
+        'Weekly retrospective clinical audit of flagged vs. unflagged episodes and false-alarm rates.',
     },
     {
-      metric: 'Time Saved per Clinician',
+      metric: 'Clinician Time Saved',
       targetDefinition:
-        'Reduction in daily minutes spent on manual vitals transcription and routine stable-patient telephone check-ins.',
+        'Reduction in daily minutes spent on manual vitals transcription and routine telephone calls to stable patients.',
       measurementMethod:
-        'Time-motion workflow sampling before pilot (Month 2) vs. post-deployment (Month 8).',
+        'Pre-pilot vs. post-pilot workflow timing audits across virtual ward nursing shifts.',
     },
     {
-      metric: 'Patient Adherence Rate',
+      metric: 'Patient Adherence',
       targetDefinition:
-        'Percentage of enrolled days with valid continuous wearable wear-time and completed daily symptom check-ins.',
+        'Percentage of enrolled virtual ward days with valid wearable wear-time and completed daily symptom check-ins.',
       measurementMethod:
-        'Automated telemetry completeness logs segmented by age and assisted-kit cohort.',
+        'Automated telemetry completeness logs segmented by age group and supplied-kit status.',
     },
     {
-      metric: '30-Day Unplanned Readmission Rate',
+      metric: 'Readmission Rate',
       targetDefinition:
-        'Proportion of virtual ward patients requiring unplanned emergency hospital readmission compared to baseline pathway data.',
+        'Proportion of virtual ward patients experiencing unplanned 30-day emergency hospital readmission versus baseline cohorts.',
       measurementMethod:
-        'Trust EPR outcome linkage bench-marked against historical NHS England virtual ward reports (NHS England, 2026b).',
+        'Hospital EPR outcome tracking aligned with NHS England virtual ward reporting (NHS England, 2026).',
     },
     {
-      metric: 'Patient & Carer Satisfaction',
+      metric: 'Patient & Staff Satisfaction',
       targetDefinition:
-        'Reported sense of safety, comfort at home, and ease of device onboarding using validated NHS Friends and Family / survey scores.',
+        'Reported confidence, comfort at home, ease of onboarding, and perceived clinical usefulness.',
       measurementMethod:
-        'Post-discharge accessible questionnaire (digital, paper, or telephone options).',
-    },
-    {
-      metric: 'Data-Security & Privacy Incidents',
-      targetDefinition:
-        'Zero unauthorised data disclosures, unresolved access breaches, or unencrypted payload transmission events.',
-      measurementMethod:
-        'Continuous SIEM security logging and quarterly Trust Information Governance audit (World Health Organization, 2025b).',
+        'Accessible post-discharge patient/carer surveys (digital, paper, or phone) and brief staff feedback polls (World Health Organization, 2025).',
     },
   ] as SuccessKpi[],
   keyEvidence: {
-    title: 'Key Evidence',
+    title: 'Key evidence',
     summary:
-      'Krasuska et al. (2022) highlight that staged change management, workforce training, and rigorous governance evaluation distinguish high-performing digital hospitals from failed technology pilots. Measuring both clinical safety and data-security incidents aligns directly with WHO virtual care implementation standards (World Health Organization, 2025b).',
-    citationTag: 'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025b); [CITATION NEEDED]',
+      'Staged implementation—combining integration, staff training, bounded piloting, and KPI evaluation—reflects evidence that organisational readiness drives successful digital maturity progression (Duncan et al., 2022; World Health Organization, 2025).',
+    citationTag:
+      'Sources: Duncan et al. (2022); NHS England (2026); World Health Organization (2025)',
   } as KeyEvidenceItem,
 };

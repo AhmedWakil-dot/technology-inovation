@@ -37,9 +37,9 @@ export function ReferencesSection() {
       <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#5EEAD4] mb-1.5">
-            Sources and Evidence <span aria-hidden="true">·</span> APA 7th Reference List
+            Section 07 <span aria-hidden="true">·</span> APA 7th Edition Reference List
           </p>
-          <h2 className="text-2xl lg:text-3xl font-bold text-white">Sources and Evidence</h2>
+          <h2 className="text-2xl lg:text-3xl font-bold text-white">References</h2>
         </div>
 
         {/* Category Filter Tabs */}
@@ -99,15 +99,17 @@ export function ReferencesSection() {
               </button>
             </div>
 
-            {/* Hanging indent APA paragraph */}
-            <p className="pl-8 -indent-8 text-sm leading-relaxed text-slate-100 font-serif">
-              {ref.citation}{' '}
+            {/* APA 7th hanging indent (0.5 in) with semantic italics and full active URL */}
+            <p className="pl-8 -indent-8 text-sm leading-loose text-slate-100 font-serif">
+              {ref.segments.map((seg, i) =>
+                seg.italic ? <em key={i}>{seg.text}</em> : <span key={i}>{seg.text}</span>
+              )}{' '}
               {ref.url && (
                 <a
                   href={ref.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#5EEAD4] hover:underline"
+                  className="inline-flex items-center gap-1 break-all text-[#5EEAD4] hover:underline"
                 >
                   <span>{ref.urlLabel ?? ref.url}</span>
                   <ExternalLink className="no-print w-3 h-3 shrink-0" aria-hidden="true" />

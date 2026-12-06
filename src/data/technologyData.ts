@@ -1,7 +1,8 @@
 import { ArchitectureComponent, KeyEvidenceItem } from '../types/carebridge';
 
 /**
- * Section 4: The Technology, How CareBridge Differs, and Competitor Comparison
+ * Section 2: Technology
+ * Main technology: AI-assisted triage & digital transformation, supported by wearable/IoT sensing.
  */
 export interface CompetitorRow {
   capability: string;
@@ -12,13 +13,13 @@ export interface CompetitorRow {
 }
 
 export const TECHNOLOGY_DATA = {
-  sectionNumber: '04',
-  title: 'The Technology & Competitive Differentiation',
+  sectionNumber: '02',
+  title: 'Technology',
   subtitle:
-    'Connecting passive physiological sensing, structured symptom reporting, and explainable AI triage in one NHS-aligned workflow.',
+    'AI-assisted clinical triage and digital transformation, supported by passive wearable/IoT sensing, cloud interoperability, and human oversight.',
   introParagraphs: [
-    'CareBridge is designed as an end-to-end remote patient monitoring platform bridging home environments and NHS virtual ward hubs without forcing clinicians to manage disconnected vendor portals (NHS England, 2026a). Aligning with WHO priorities for wearables, remote monitoring, and AI-enabled virtual care (World Health Organization, 2025a, 2025b), the platform captures passive continuous telemetry alongside structured patient symptom check-ins.',
-    'From a systems engineering perspective, CareBridge operates as a closed feedback loop across six interconnected stages: Patient, Wearable Sensor, Secure Cloud, AI Triage Engine, Clinician Dashboard, and Patient Mobile App. Separating lightweight home sensing from NHS-aligned cloud risk stratification ensures low patient burden while delivering real-time clinical integration (Krasuska et al., 2022).',
+    'CareBridge’s primary innovation is artificial intelligence (AI)-assisted clinical triage—using trend analysis to help NHS virtual wards transform reactive home monitoring into proactive digital care (World Health Organization, 2025). Rather than treating technology as an isolated gadget, CareBridge embeds wearable/IoT sensing inside an end-to-end hospital-to-home workflow (Duncan et al., 2022).',
+    'In plain language, a lightweight wrist or patch sensor quietly collects core vital signs while the patient rests at home. Readings travel over encrypted connections to a secure cloud platform, where AI compares today’s trajectory against each patient’s personal baseline alongside a short daily symptom check-in. Crucially, the AI never makes autonomous medical decisions: it ranks cases so registered NHS clinicians can review higher-risk trends first and decide the safest clinical action (World Health Organization, 2025).',
   ],
   architectureComponents: [
     {
@@ -27,132 +28,132 @@ export const TECHNOLOGY_DATA = {
       title: 'Patient at Home',
       shortLabel: 'Patient',
       plainLanguageExplanation:
-        'Recovers safely at home wearing a lightweight medical-grade sensor and completing a 60-second daily symptom check-in via smartphone or supplied tablet.',
+        'Recovers safely at home wearing a comfortable medical-grade sensor and answering a brief daily symptom check-in via smartphone or supplied tablet.',
       technicalDetail:
-        'Includes carer proxy mode, large-text accessibility, and cellular-enabled tablet options for low-connectivity households (World Health Organization, 2025b).',
-      citation: 'World Health Organization (2025b)',
+        'Supports carer proxy logging, large-text accessible prompts, and non-digital telephone fallback for patients with low digital confidence (World Health Organization, 2025).',
+      citation: 'World Health Organization (2025)',
     },
     {
       id: 'wearable',
       stepNumber: '02',
-      title: 'Connected Wearable Sensor',
+      title: 'Wearable / IoT Sensor',
       shortLabel: 'Wearable',
       plainLanguageExplanation:
-        'Continuously measures five physiological signals: heart rate, blood oxygen saturation (SpO₂), respiratory rate, skin temperature, and physical movement.',
+        'Continuously measures heart rate, blood oxygen saturation (SpO₂), respiratory rate, skin temperature, and movement without daily manual finger-clip logging.',
       technicalDetail:
-        'Automates PPG, thermometry, and tri-axial accelerometry sampling via Bluetooth Low Energy without manual cuff inflation (World Health Organization, 2025a) [CITATION NEEDED].',
-      citation: 'World Health Organization (2025a); [CITATION NEEDED]',
+        'Bluetooth Low Energy IoT telemetry with local offline memory buffering so short Wi-Fi drops do not lose vital observations.',
+      citation: 'World Health Organization (2025)',
     },
     {
       id: 'cloud',
       stepNumber: '03',
       title: 'Secure Encrypted Cloud',
-      shortLabel: 'Secure Cloud',
+      shortLabel: 'Secure cloud',
       plainLanguageExplanation:
-        'Encrypted readings flow automatically into a UK-hosted healthcare cloud compliant with NHS data security standards.',
+        'Encrypted health readings travel automatically to a UK-hosted healthcare cloud where data is stored safely and linked to hospital records.',
       technicalDetail:
-        'Uses end-to-end TLS encryption, offline store-and-forward caching during dropouts, and HL7 FHIR APIs for Electronic Patient Record (EPR) integration (Krasuska et al., 2022).',
-      citation: 'Krasuska et al. (2022); World Health Organization (2025b)',
+        'End-to-end encryption, role-based access control, UK GDPR compliance, and standards-based APIs (such as HL7 FHIR) for Electronic Patient Record integration (Duncan et al., 2022).',
+      citation: 'Duncan et al. (2022)',
     },
     {
       id: 'ai-triage',
       stepNumber: '04',
-      title: 'AI Triage Layer',
-      shortLabel: 'AI Triage',
+      title: 'AI Triage Engine',
+      shortLabel: 'AI triage',
       plainLanguageExplanation:
-        'Compares multi-parameter trends against each patient’s personal baseline and NEWS2-aligned rules to prioritise early deterioration alerts.',
+        'Analyses multi-parameter vital trends against each patient’s own baseline—spotting subtle early deterioration and pushing urgent cases to the top.',
       technicalDetail:
-        'Produces an explainable risk score highlighting which parameter shifts drove the flag—supporting transparent clinical decision support (World Health Organization, 2025a) [CITATION NEEDED].',
-      citation: 'World Health Organization (2025a); [CITATION NEEDED]',
+        'Explainable risk scoring highlights which specific vital-sign shifts triggered a flag, supporting transparent decision-making under mandatory human clinical oversight (World Health Organization, 2025).',
+      citation: 'World Health Organization (2025)',
     },
     {
       id: 'dashboard',
       stepNumber: '05',
       title: 'Clinician Dashboard',
-      shortLabel: 'Clinician Dashboard',
+      shortLabel: 'Clinician dashboard',
       plainLanguageExplanation:
-        'Presents an ordered virtual ward caseload queue showing elevated-risk patients first, embedded within familiar clinical workflows.',
+        'Shows virtual ward nurses and consultants one clear, prioritised patient queue with 48-hour trend graphs—reducing manual spreadsheet sorting.',
       technicalDetail:
-        'Supports callback documentation, customisable pathway thresholds, and two-way EPR synchronisation (Krasuska et al., 2022; NHS England, 2026a).',
-      citation: 'Krasuska et al. (2022); NHS England (2026a)',
+        'Designed to integrate with NHS Electronic Patient Records (EPRs) so callback notes and escalation decisions are audited once without duplicate entry (Duncan et al., 2022; NHS England, 2026).',
+      citation: 'Duncan et al. (2022); NHS England (2026)',
     },
     {
       id: 'patient-app',
       stepNumber: '06',
       title: 'Patient Companion App',
-      shortLabel: 'Patient App',
+      shortLabel: 'Patient app',
       plainLanguageExplanation:
-        'Closes the loop by prompting daily symptom questions, confirming safe data receipt, and hosting nurse video consultations.',
+        'Closes the loop by hosting quick symptom check-ins, confirming that the ward team has received readings, and enabling video consultations.',
       technicalDetail:
-        'Uses calm plain-English prompts and avoids raw clinical jargon that could increase patient anxiety (World Health Organization, 2025b).',
-      citation: 'World Health Organization (2025b)',
+        'Plain-English UX design avoids alarming raw telemetry codes, keeping patients and carers reassured and informed (World Health Organization, 2025).',
+      citation: 'World Health Organization (2025)',
     },
   ] as ArchitectureComponent[],
   howCareBridgeDiffers: {
-    heading: 'How CareBridge Differs: Four-in-One Clinical Innovation',
+    heading: 'Core System Layers in Plain Language',
     intro:
-      'Existing virtual ward deployments often bolt together consumer gadgets, standalone survey forms, and separate clinician portals. CareBridge’s core innovation lies in unifying four previously fragmented capabilities into a single, closed-loop NHS workflow:',
+      'Existing virtual ward setups often bolt together standalone consumer devices, paper logs, and separate vendor portals. CareBridge unifies four capabilities into one closed-loop workflow:',
     pillars: [
       {
-        title: '1. Continuous Passive Wearable Telemetry',
+        title: '1. Passive Wearable / IoT Sensing',
         detail:
-          'Captures multi-parameter physiological trends continuously rather than relying on patients remembering once-daily manual finger-clip readings.',
+          'Captures continuous multi-parameter vital signs automatically instead of relying on patients to remember manual readings several times a day.',
       },
       {
-        title: '2. Contextual Patient Symptom Reporting',
+        title: '2. Accessible Patient App',
         detail:
-          'Pairs objective sensor streams with subjective daily symptom context (such as breathlessness or dizziness) to reduce false-positive alerts.',
+          'Combines physiological data with subjective daily symptom context (e.g., breathlessness or fatigue) via a calm, large-text interface or pre-configured tablet (World Health Organization, 2025).',
       },
       {
-        title: '3. Explainable AI Risk Triage',
+        title: '3. Interoperable Secure Cloud',
         detail:
-          'Moves beyond static single-threshold alarms by scoring personalised baseline trajectories and explaining why a patient was elevated.',
+          'Connects home telemetry directly to NHS Electronic Patient Records through open APIs and audited access controls, avoiding isolated vendor silos (Duncan et al., 2022).',
       },
       {
-        title: '4. Native Clinician Workflow Integration',
+        title: '4. Explainable AI with Human Oversight',
         detail:
-          'Delivers prioritised caseload queues and two-way documentation directly via HL7 FHIR into existing NHS EPR workflows (Krasuska et al., 2022).',
+          'Separates stable recovery from early deterioration risk while explicitly retaining registered NHS clinician judgement on every clinical intervention (World Health Organization, 2025).',
       },
     ],
   },
   competitorComparison: {
-    heading: 'Competitor & Existing Solutions Comparison',
+    heading: 'Comparison with Existing Approaches',
     rows: [
       {
-        capability: 'Physiological Data Capture',
-        careBridge: 'Continuous passive multi-parameter wearable (HR, SpO₂, RR, Temp, Motion)',
-        standardVirtualWard: 'Episodic manual readings entered by patient or dictated by phone',
-        standaloneRpmTools: 'Device-specific spot checks or single-vital Bluetooth uploads',
-        simpleTelehealthApps: 'Manual self-entry or video call only; no continuous telemetry',
+        capability: 'Vital-sign collection',
+        careBridge: 'Continuous passive wearable/IoT + daily app check-in',
+        standardVirtualWard: 'Often manual spot checks & scheduled phone calls',
+        standaloneRpmTools: 'Periodic Bluetooth uploads via single device',
+        simpleTelehealthApps: 'Self-reported symptoms only',
       },
       {
-        capability: 'AI Deterioration Triage',
-        careBridge: 'Explainable multi-parameter trend scoring against personal baselines',
-        standardVirtualWard: 'Manual nurse review of raw logs or static threshold rules',
-        standaloneRpmTools: 'Basic static red/amber/green cut-offs; prone to alert fatigue',
-        simpleTelehealthApps: 'None; relies wholly on scheduled clinician appointments',
+        capability: 'Triage & prioritisation',
+        careBridge: 'Explainable AI multi-parameter trend scoring (human-in-loop)',
+        standardVirtualWard: 'Manual nurse review of static thresholds',
+        standaloneRpmTools: 'Simple fixed-threshold alerts (high noise risk)',
+        simpleTelehealthApps: 'None / reactive booking',
       },
       {
-        capability: 'NHS EPR Workflow Integration',
-        careBridge: 'Two-way HL7 FHIR sync directly into virtual ward clinician workflow',
-        standardVirtualWard: 'Often relies on manual transcription into hospital EPRs',
-        standaloneRpmTools: 'Separate vendor portal requiring extra clinician logins',
-        simpleTelehealthApps: 'Standalone consultation notes; minimal telemetry linkage',
+        capability: 'NHS EPR integration',
+        careBridge: 'Standards-based API sync into hospital EPR (Level 3+)',
+        standardVirtualWard: 'Variable; often separate portals',
+        standaloneRpmTools: 'Usually siloed vendor web dashboard',
+        simpleTelehealthApps: 'Minimal or manual PDF export',
       },
       {
-        capability: 'Digital Inclusion Support',
-        careBridge: 'Pre-paired cellular kit + carer proxy + telephone fallback',
-        standardVirtualWard: 'Telephone fallback available, though high staff admin cost',
-        standaloneRpmTools: 'Frequently assumes patient owns smartphone & home Wi-Fi',
-        simpleTelehealthApps: 'High smartphone and video-literacy dependency',
+        capability: 'Digital inclusion safeguards',
+        careBridge: 'Supplied pre-paired cellular kit + phone fallback',
+        standardVirtualWard: 'Telephone-friendly, high staff time',
+        standaloneRpmTools: 'Usually requires patient smartphone & Wi-Fi',
+        simpleTelehealthApps: 'Requires smartphone & high digital literacy',
       },
     ] as CompetitorRow[],
   },
   keyEvidence: {
-    title: 'Key Evidence',
+    title: 'Key evidence',
     summary:
-      'Krasuska et al. (2022) show that hospital digital maturity depends on integrating interoperable data flows directly into clinician workflows rather than adding standalone apps. Combining wearable telemetry, symptom context, and AI triage also aligns directly with WHO virtual care strategy (World Health Organization, 2025a, 2025b).',
+      'The World Health Organization (2025) identifies remote monitoring, connected wearables, and responsibly governed AI as key priorities for equitable health-system transformation. Complementing this, Duncan et al. (2022) demonstrate that hospital digital maturity depends on integrating interoperable data flows directly into clinician workflows rather than deploying disconnected portals. Note: clinical outcome and false-alert reduction percentages require empirical validation through pilot evaluation.',
     citationTag:
-      'Sources: Krasuska et al. (2022); NHS England (2026a); World Health Organization (2025a, 2025b)',
+      'Sources: Duncan et al. (2022); NHS England (2026); World Health Organization (2025)',
   } as KeyEvidenceItem,
 };

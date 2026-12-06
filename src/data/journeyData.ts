@@ -1,78 +1,107 @@
 import { JourneyStep, KeyEvidenceItem } from '../types/carebridge';
 
 /**
- * Section 4: How It Works
- * Five-step visual patient and clinician journey.
+ * Section 3: How It Works
+ * 7-step left-to-right animated user journey linking home monitoring to NHS virtual ward care.
  */
 export const JOURNEY_DATA = {
-  sectionNumber: '04',
+  sectionNumber: '03',
   title: 'How It Works',
   subtitle:
-    'A coordinated five-step clinical pathway linking home monitoring directly to virtual ward triage.',
+    'An animated seven-step patient and clinician user journey alongside core NHS stakeholder personas.',
   intro:
-    'Effective remote patient monitoring depends as much on service design and human clarity as on sensor accuracy (World Health Organization, 2025b). The pathway below illustrates how patients, CareBridge automation, and NHS multidisciplinary teams interact from initial ward enrollment through safe clinical intervention.',
+    'Strong user experience (UX) and realistic service design determine whether remote monitoring supports patients safely or adds friction for busy teams (World Health Organization, 2025). The seven-step journey below traces a complete episode of CareBridge virtual ward care from hospital enrollment to safe discharge back to primary care.',
   steps: [
     {
       stepNumber: '01',
-      title: 'Virtual Ward Enrollment',
+      shortTitle: 'Enrol',
+      title: 'Virtual Ward Enrolment',
       actor: 'Hospital / Community Clinician',
       patientAction:
-        'Consents to home-based care instead of an extended inpatient stay or emergency admission (NHS England, 2026a, 2026b).',
+        'Agrees to home-based virtual ward care with informed consent instead of a prolonged inpatient stay (NHS England, 2026).',
       systemAction:
-        'Creates a CareBridge patient profile via EPR integration and assigns pathway-specific vital thresholds (e.g., respiratory or frailty protocol).',
+        'Creates a CareBridge patient profile via Electronic Patient Record (EPR) integration and assigns pathway-specific monitoring protocols (Duncan et al., 2022).',
       clinicianAction:
-        'Confirms clinical suitability, home safety, and carer support requirements before discharge or community referral.',
+        'Assesses clinical suitability, home safety, accessibility preferences, and informal carer support before discharge.',
     },
     {
       stepNumber: '02',
-      title: 'Monitoring Kit & Onboarding',
+      shortTitle: 'Onboard',
+      title: 'Kit Handover & Setup',
       actor: 'Patient, Carer & Support Staff',
       patientAction:
-        'Receives a pre-paired CareBridge monitoring kit (wearable sensor + optional pre-configured tablet) with plain-language visual setup cards.',
+        'Receives a pre-paired CareBridge wearable sensor and optional cellular tablet with plain-English visual setup cards.',
       systemAction:
-        'Verifies live Bluetooth pairing and captures an initial resting physiological baseline automatically during the first 2 hours.',
+        'Confirms Bluetooth pairing automatically and establishes an initial resting physiological baseline during the first hours at home.',
       clinicianAction:
-        'Completes a brief 10-minute onboarding check—in person on the ward or via video—confirming the patient knows how to charge and wear the device.',
+        'Runs a brief onboarding check confirming the patient or carer knows how to wear, charge, and seek help if needed.',
     },
     {
       stepNumber: '03',
-      title: 'Readings & Symptom Check-In',
-      actor: 'Patient & Passive Wearable',
+      shortTitle: 'Sense',
+      title: 'Passive Home Sensing',
+      actor: 'Connected Wearable / IoT',
       patientAction:
-        'Wears the sensor continuously at home and answers a 60-second daily symptom questionnaire in the companion app.',
+        'Goes about normal daily recovery at home while the lightweight wearable captures vitals passively in the background.',
       systemAction:
-        'Streams heart rate, SpO₂, respiratory rate, temperature, and movement trends securely to the cloud, buffering offline if Wi-Fi drops.',
+        'Measures heart rate, SpO₂, respiratory rate, temperature, and movement continuously, buffering locally if connectivity drops.',
       clinicianAction:
-        'Avoids routine manual phone calls to stable patients, reclaiming nursing time for complex care coordination [CITATION NEEDED].',
+        'Gains continuous visibility between scheduled touchpoints without asking frail patients to log readings manually.',
     },
     {
       stepNumber: '04',
-      title: 'AI Risk Stratification',
-      actor: 'CareBridge AI Triage Layer',
+      shortTitle: 'Check-In',
+      title: 'Daily Symptom Check-In',
+      actor: 'Patient & Companion App',
       patientAction:
-        'Sees calm confirmation in the companion app that daily monitoring data has been received by the virtual ward team.',
+        'Answers a short, plain-language daily symptom prompt (e.g., breathlessness, fatigue) via large-text app buttons or telephone fallback.',
       systemAction:
-        'Analyses multi-parameter trajectories against personal baselines; categorises stable patients as routine and elevates early deterioration patterns.',
+        'Links subjective symptom answers with wearable telemetry and sends a calm receipt confirmation to reassure the patient (World Health Organization, 2025).',
       clinicianAction:
-        'Views a single prioritised caseload queue rather than raw time-series spreadsheets across dozens of patients [CITATION NEEDED].',
+        'Avoids routine chase calls to stable patients, freeing nursing time for complex care coordination.',
     },
     {
       stepNumber: '05',
-      title: 'Review & Timely Intervention',
-      actor: 'Virtual Ward Clinician',
+      shortTitle: 'AI Triage',
+      title: 'AI Risk Stratification',
+      actor: 'CareBridge AI Engine',
       patientAction:
-        'Receives a prompt video consultation, medication adjustment, community nurse visit, or planned hospital assessment if needed.',
+        'Experiences no alarming technical jargon on-screen; stays reassured that data is being reviewed by the NHS team.',
       systemAction:
-        'Logs clinician review notes, intervention outcomes, and updated monitoring thresholds back into the hospital Electronic Patient Record.',
+        'Compares multi-parameter trajectories against personal baselines, flagging subtle deterioration patterns with explainable reasons (World Health Organization, 2025).',
       clinicianAction:
-        'Maintains full clinical authority over escalation decisions, supported by transparent physiological trend graphs rather than automated mandates (World Health Organization, 2025b).',
+        'Opens a single prioritised caseload queue rather than scanning raw spreadsheets across dozens of patients.',
+    },
+    {
+      stepNumber: '06',
+      shortTitle: 'Intervene',
+      title: 'Clinician Review & Action',
+      actor: 'Virtual Ward Nurse / Doctor',
+      patientAction:
+        'Receives a timely video consultation, medication update, community nurse visit, or planned hospital review when needed.',
+      systemAction:
+        'Records clinician review notes, escalation outcomes, and adjusted thresholds straight back into the hospital EPR (Duncan et al., 2022).',
+      clinicianAction:
+        'Retains full human clinical authority over every escalation—using AI solely as decision support (World Health Organization, 2025).',
+    },
+    {
+      stepNumber: '07',
+      shortTitle: 'Discharge',
+      title: 'Step-Down & GP Handover',
+      actor: 'Multidisciplinary Team & GP',
+      patientAction:
+        'Transitions safely out of the virtual ward once recovered and returns the reusable sensor kit for sterilisation.',
+      systemAction:
+        'Generates a structured discharge summary with baseline recovery trends for primary care continuity (Duncan et al., 2022).',
+      clinicianAction:
+        'Completes formal discharge sign-off and releases the virtual ward bed for the next patient (NHS England, 2026).',
     },
   ] as JourneyStep[],
   keyEvidence: {
-    title: 'Key Evidence & Research Summary',
+    title: 'Key evidence',
     summary:
-      'Digital transformation guidance emphasises that workflow redesign—not hardware deployment alone—determines whether remote monitoring reduces staff burden (Krasuska et al., 2022; World Health Organization, 2025b). Providing pre-paired kits and clear onboarding directly supports sustainable patient engagement across NHS virtual wards (NHS England, 2026a, 2026b).',
+      'People-centred UX and end-to-end pathway integration are essential for scaling remote monitoring safely (World Health Organization, 2025). Combining automated data capture with hospital record interoperability reduces administrative fragmentation across care transitions (Duncan et al., 2022; NHS England, 2026).',
     citationTag:
-      'Sources: Krasuska et al. (2022); NHS England (2026a, 2026b); World Health Organization (2025b); [CITATION NEEDED]',
+      'Sources: Duncan et al. (2022); NHS England (2026); World Health Organization (2025)',
   } as KeyEvidenceItem,
 };
