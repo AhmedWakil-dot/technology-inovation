@@ -33,13 +33,13 @@ export function ReferencesSection() {
   };
 
   return (
-    <div id="references" className="pb-12 border-b border-slate-700/70 print-break-before">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+    <div id="references" className="print-break-before">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#5EEAD4] mb-1.5">
             Section 07 <span aria-hidden="true">·</span> APA 7th Edition Reference List
           </p>
-          <h2 className="text-2xl lg:text-3xl font-bold text-white">References</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-white">References</h2>
         </div>
 
         {/* Category Filter Tabs */}
